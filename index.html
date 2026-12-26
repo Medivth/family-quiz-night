@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family quiz night</title>
+<meta name="claude:search" content="A family games page for one shared screen: trivia quizzes, charades, a drawing and guessing game, and three-player chess on a six-sided board. Quizzes are played like a classic trivia board game, winning coloured slices of a wheel, with questions matched to each age. Includes Christmas quizzes with cracker jokes to pull and soft background music, general knowledge and kids quizzes. Claude can write new quizzes, and every question can be edited. Clean black and white look with bold colours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131418);--ink:light-dark(#15171c,#f3f3f1);--mute:light-dark(#5a5e68,#a9adb8);--soft:light-dark(#f1f1ef,#1f2127);--line:light-dark(#d9d9d6,#363942);--field:light-dark(#15171c,#23262e);--c:#15171c;--k:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}h2:focus,h1:focus{outline:none}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){border-color:currentColor}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+[hidden]{display:none!important}
+
+header{border-bottom:1px solid var(--line)}
+header>div,main{max-width:1200px;margin:0 auto;padding-inline:max(3vw,16px)}
+header>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.02em;padding:12px 0}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:4px}
+nav button{border:0;border-radius:0;background:none;min-height:54px;padding:8px 12px;color:var(--mute);border-bottom:3px solid transparent}
+nav [aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
+main{padding-block:clamp(16px,3vw,32px) 48px}
+.note{color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.sub{font-size:22px;margin-bottom:12px}
+
+.hero{background:var(--field);color:#fff;border-radius:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(22px,4vw,52px);overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,54px);margin:6px 0 12px}
+.hero p{color:#c9ccd4;max-width:34em}
+.hero .bar{margin-top:24px}
+.hero>svg{width:min(100%,360px);justify-self:end;display:block}
+.go{background:#fff;color:#15171c;border-color:#fff;min-height:52px;padding:10px 26px;font-size:18px}
+.no{background:transparent;color:inherit;border-color:currentColor;min-height:52px;padding:10px 26px;font-size:18px}
+.lib{list-style:none;margin:0;padding:0}
+.lib li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lib svg{width:44px;height:44px}
+.lib b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:36px 0 14px}.top h2{font-size:26px}
+.panel{background:var(--soft);border-radius:14px;padding:clamp(16px,2.5vw,26px);display:grid;gap:14px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+label{font-weight:600}.grid label,.panel>label{display:grid;gap:5px}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);transition:width .4s}
+
+.setup{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
+.pl{display:grid;gap:8px;margin-bottom:12px}
+.pl div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;min-height:0;accent-color:var(--ink);flex:none}
+.dot{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+
+.game{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+#row{display:grid;gap:4px}
+.b{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:10px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+.b svg{width:52px;height:52px;display:block}
+.b small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.b.now{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.pop{animation:pop .6s both;transform-origin:50px 50px}
+@keyframes pop{0%{transform:scale(0)}65%{transform:scale(1.12)}100%{transform:none}}
+#card{background:var(--c);color:var(--k);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:min(560px,68vh);transition:background-color .35s}
+#card>.bar{justify-content:space-between;padding:14px 22px;font-weight:600;background:#0000001f}
+#time{height:6px;background:#00000030}#time i{display:block;height:100%;width:100%;background:currentColor;transform-origin:0 0;transition:transform 1s linear}
+#secs{font-variant-numeric:tabular-nums}
+#stage{flex:1;padding:clamp(20px,4vw,44px) clamp(16px,4vw,48px);display:grid;gap:20px;justify-items:center;align-content:center;text-align:center}
+#stage h1{font-size:clamp(34px,6vw,60px)}
+#stage h2{font-size:clamp(25px,3.6vw,42px);max-width:22em}
+#stage .lead{font-size:clamp(17px,1.8vw,20px);max-width:36em}
+#stage h2.ans{font-size:clamp(28px,4.4vw,50px)}
+#stage h2.emo{font-size:clamp(50px,10vw,104px);line-height:1.2;letter-spacing:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:820px}
+.opts button{background:#fff;color:#15171c;border-color:#fff;font-size:clamp(17px,1.9vw,21px);min-height:64px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;line-height:1.25;overflow-wrap:anywhere}
+.opts i{font-style:normal;width:30px;height:30px;border-radius:6px;background:#e9e9e6;display:grid;place-items:center;font-size:15px}
+.opts button:disabled{opacity:1}.opts .dim:disabled{opacity:.55}
+.opts .good{outline:4px solid #15171c;outline-offset:-4px}.opts .good i{background:#15171c;color:#fff}
+.opts .bad{background:#15171c;color:#fff;border-color:#15171c}.opts .bad i{background:#41454f}
+.pick button{color:var(--k);background:var(--c);border:2px solid #fff;font-size:17px;min-height:52px}
+.game .tools{grid-column:2;gap:6px 14px}
+.rank{list-style:none;padding:0;margin:0;width:min(100%,420px)}.rank li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid #ffffff40;font-size:18px;font-weight:600}
+.pic{width:min(100%,500px);aspect-ratio:4/3;max-height:34vh;border:5px solid #fff;border-radius:10px;background:#d5e9ef;overflow:hidden;display:grid;place-items:center}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1s linear}
+.pic.shadow:not(.full) svg{filter:brightness(0)}.pic.full svg,.pic.full img{transition:none}
+#stage .play{background:#fff;color:#15171c;border-color:#fff;font-size:20px;min-height:72px;min-width:min(100%,260px);padding:10px 28px;display:inline-flex;gap:14px;align-items:center;justify-content:center}
+.play svg{width:28px;height:28px;flex:none}.play.on svg{animation:beat .5s ease-in-out infinite alternate}
+@keyframes beat{to{transform:translateY(-4px)}}
+
+#media{display:grid;gap:12px}#media:empty{display:none}#media .pic{border-color:var(--line);width:min(100%,280px)}
+#list{list-style:none;margin:10px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#list p{overflow-wrap:anywhere}#list p b{display:block;line-height:1.35}#list small{font-size:14px;color:var(--mute)}
+#toast{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
+#toast button{background:var(--bg);color:var(--ink)}
+@media(max-width:820px){
+ .game{grid-template-columns:minmax(0,1fr);gap:12px}.game .tools{grid-column:1}
+ #row{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}.b{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:4px;padding:6px 2px;font-size:13px}.b svg{width:42px;height:42px}.b small{display:none}
+ .setup{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .hero{grid-template-columns:minmax(0,1fr)}.hero>svg{width:170px;justify-self:start;order:-1}
+ .opts{grid-template-columns:minmax(0,1fr)}.opts button{min-height:56px}
+ .lib li,#list li{grid-template-columns:auto minmax(0,1fr)}.lib .bar,#list .bar{grid-column:2}
+ nav button{padding:8px 10px;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ptitle{font-size:clamp(28px,4vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.cards section{background:var(--c);color:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cards svg{width:100%;height:190px;margin-bottom:8px}.cards h2{font-size:26px}.cards p{flex:1}
+.pl.tm div{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto}
+.b.pt strong{font-size:30px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+#pad{width:100%;max-width:760px;aspect-ratio:16/10;max-height:52vh;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair}
+.ink{gap:8px;align-items:center}.ink button{min-height:44px;font-size:16px;padding:6px 16px}
+.ink button[data-g=ink]{width:44px;padding:0;border-radius:50%;background:var(--c);border:3px solid #ffffff80}.ink button.on{border-color:#fff;outline:3px solid #15171c}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.tri{width:100%;max-height:82vh;display:block}.duo .tri [data-g]{cursor:pointer}.tri polygon:focus{outline:none}.tri polygon:focus-visible{stroke:#3b82f6;stroke-width:5}
+.duo p{margin:8px 0}.duo #row{margin:14px 0}.side .b svg{width:44px;height:44px;background:#86a09b;border-radius:8px}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}summary{font-weight:600;cursor:pointer;min-height:32px}details ul{padding-left:20px;margin:8px 0;display:grid;gap:6px}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.duo>section{order:0}.side.side{grid-template-columns:repeat(3,minmax(0,1fr))}.side small{display:block}}
+@media(max-width:600px){.pl.tm div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards svg{height:150px}#pad{aspect-ratio:1}}
+.cracker{background:none;border:0;padding:0;min-height:0;width:min(100%,480px);border-radius:16px;cursor:pointer}
+.crk{display:block;width:min(100%,480px);overflow:visible}
+.cracker:hover .crk{transform:scale(1.04) rotate(-2deg)}.cracker .crk{transition:transform .2s}
+.crk .hl,.crk .hr,.crk .bang{transform-box:fill-box;transform-origin:center}
+.crk.open .hl{transform:translate(-22px,6px) rotate(-11deg);animation:pulll .5s cubic-bezier(.2,1.7,.4,1) both}
+.crk.open .hr{transform:translate(22px,6px) rotate(11deg);animation:pullr .5s cubic-bezier(.2,1.7,.4,1) both}
+.crk .bang{animation:bang .55s both}
+@keyframes pulll{from{transform:none}}@keyframes pullr{from{transform:none}}
+@keyframes bang{0%{transform:scale(0)}55%{transform:scale(1.3)}100%{transform:none}}
+.slip{background:#fffdf6;color:#15171c;border-radius:4px;padding:20px 28px;width:min(100%,640px);font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.25;box-shadow:0 10px 30px #0006;display:grid;gap:14px;text-wrap:balance}
+.slip .pun{border-top:2px dashed #c9c4b4;padding-top:14px;color:#b3202f}
+</style>
+</head>
+<body>
+<header><div><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50L50.0 2.0A48 48 0 0 1 91.6 26.0Z" fill="#1d62c4" stroke="var(--bg)" stroke-width="5"/><path d="M50 50L91.6 26.0A48 48 0 0 1 91.6 74.0Z" fill="#c9307a" stroke="var(--bg)" stroke-width="5"/><path d="M50 50L91.6 74.0A48 48 0 0 1 50.0 98.0Z" fill="#f2c230" stroke="var(--bg)" stroke-width="5"/><path d="M50 50L50.0 98.0A48 48 0 0 1 8.4 74.0Z" fill="#7a4a2b" stroke="var(--bg)" stroke-width="5"/><path d="M50 50L8.4 74.0A48 48 0 0 1 8.4 26.0Z" fill="#177a45" stroke="var(--bg)" stroke-width="5"/><path d="M50 50L8.4 26.0A48 48 0 0 1 50.0 2.0Z" fill="#ee7a1d" stroke="var(--bg)" stroke-width="5"/></svg>Family quiz night</span><nav aria-label="Pages"><button data-do="view" data-v="quizzes">Quizzes</button><button data-do="view" data-v="games">Games</button><button data-do="view" data-v="questions">Questions</button></nav></div></header>
+<main id="app"></main>
+<script type="application/json" id="qs">{"questions.json": [["m6", "mov", "k", "In Arthur Christmas, what present gets left behind by mistake?", "A bicycle", ["A doll’s house", "A football", "A telescope"]], ["m7", "mov", "t", "What are the names of the two burglars in Home Alone?", "Harry and Marv", []], ["m8", "mov", "t", "In the first Home Alone, which city is Kevin's family flying to?", "Paris", ["London", "New York"]], ["m9", "mov", "t", "In Elf, name two of the elves' four main food groups.", "Any two of: candy, candy canes, candy corn, syrup", []], ["m10", "mov", "t", "In Elf, which city does Buddy travel to so he can find his dad?", "New York", ["Chicago", "Boston"]], ["m11", "mov", "t", "In The Nightmare Before Christmas, what is the Pumpkin King's name?", "Jack Skellington", []], ["m12", "mov", "t", "Which Muppet plays Bob Cratchit in The Muppet Christmas Carol?", "Kermit the Frog", ["Fozzie Bear", "Gonzo"]], ["m13", "mov", "t", "In the animated film Klaus, what is Jesper's job?", "Postman", ["Toymaker", "Baker"]], ["m14", "mov", "t", "Which actor, also the voice of Buzz Lightyear, stars in The Santa Clause?", "Tim Allen", ["Tom Hanks", "Jim Carrey"]], ["m15", "mov", "g", "What is the name of the skyscraper in Die Hard?", "Nakatomi Plaza", []], ["m16", "mov", "g", "In It's a Wonderful Life, what is the angel's name?", "Clarence", []], ["m17", "mov", "g", "Who plays Scrooge in The Muppet Christmas Carol?", "Michael Caine", []], ["m18", "mov", "g", "Who plays the Prime Minister in Love Actually?", "Hugh Grant", []], ["m19", "mov", "g", "Which 1954 musical stars Bing Crosby and Danny Kaye?", "White Christmas", []], ["m20", "mov", "g", "Which town is the setting for It's a Wonderful Life?", "Bedford Falls", []], ["m21", "mov", "g", "Who directed Elf?", "Jon Favreau", []], ["m22", "mov", "g", "In Gremlins, what kind of creature is Gizmo?", "A mogwai", []], ["s4", "song", "k", "In The Twelve Days of Christmas, what are there five of?", "Gold rings", ["French hens", "Turtle doves", "Leaping lords"]], ["s7", "song", "t", "In The Twelve Days of Christmas, what arrives on day seven?", "Seven swans a-swimming", []], ["s8", "song", "t", "Finish the line: “Silent night, holy night, all is calm…”", "“…all is bright”", []], ["s9", "song", "t", "Finish the line: “Dashing through the snow in a…”", "“…one-horse open sleigh”", []], ["s10", "song", "t", "Finish the title, then name the singer: “All I Want for Christmas Is…”", "“You”, by Mariah Carey", []], ["s11", "song", "t", "Finish the title: “Rockin' Around the…”", "Christmas Tree", []], ["s12", "song", "t", "Finish the line: “Good King Wenceslas looked out on the feast of…”", "Stephen", ["Christmas", "Nicholas"]], ["s13", "song", "t", "Finish the line: “Hark! The herald angels sing, glory to the…”", "“…newborn King”", []], ["s14", "song", "t", "Finish the title: “Santa Claus Is Comin'…”", "“…to Town”", []], ["s15", "song", "g", "Finish the line: “God rest ye merry, gentlemen, let nothing you…”", "Dismay", []], ["s16", "song", "g", "Finish the line: “O little town of Bethlehem, how still…”", "“…we see thee lie”", []], ["s17", "song", "g", "Which duo released Last Christmas in 1984?", "Wham!", []], ["s18", "song", "g", "Which band recorded Fairytale of New York with Kirsty MacColl?", "The Pogues", []], ["s19", "song", "g", "Finish the line: “The holly and the ivy, when they are both…”", "“…full grown”", []], ["s20", "song", "g", "In The Twelve Days of Christmas, what are the eleven doing?", "Piping (eleven pipers piping)", []], ["s21", "song", "g", "Silent Night was first written in which language?", "German", []], ["s22", "song", "g", "Which charity supergroup sang Do They Know It's Christmas?", "Band Aid", []], ["f4", "food", "k", "Which Christmas vegetable looks like a tiny cabbage?", "A Brussels sprout", ["A pea", "A parsnip", "A leek"]], ["f7", "food", "t", "The chocolate yule log cake, bûche de Noël, comes from which country?", "France", ["Spain", "Canada"]], ["f8", "food", "t", "Which fruit is traditionally tucked into the toe of a stocking?", "An orange (or satsuma)", ["A banana", "A pineapple"]], ["f9", "food", "t", "True or false: mince pies used to have real meat in them.", "True", ["False"]], ["f10", "food", "t", "Which nuts are traditionally roasted over a fire at Christmas?", "Chestnuts", ["Peanuts", "Cashews"]], ["f11", "food", "t", "Name two ingredients in eggnog.", "Any two of: eggs, milk, cream, sugar, nutmeg", []], ["f12", "food", "t", "Which nut is marzipan made from?", "Almond", ["Walnut", "Hazelnut"]], ["f13", "food", "t", "Which red berry is made into a sauce for turkey?", "Cranberry", []], ["f14", "food", "t", "Which bird is the usual Christmas roast in the UK and US?", "Turkey", []], ["f15", "food", "g", "Stollen is a fruit bread from which country?", "Germany", []], ["f16", "food", "g", "Panettone comes from which Italian city?", "Milan", []], ["f17", "food", "g", "Which fast food chain is a Christmas favourite in Japan?", "KFC", []], ["f18", "food", "g", "Which spirit is usually poured over a Christmas pudding and set alight?", "Brandy", []], ["f19", "food", "g", "What is the traditional day for making Christmas pudding called?", "Stir-up Sunday", []], ["f20", "food", "g", "How many fishes are in the Italian-American Christmas Eve feast?", "Seven", []], ["f21", "food", "g", "What do English speakers call Glühwein?", "Mulled wine", []], ["f22", "food", "g", "Which country has a twelve-dish Christmas Eve supper called Wigilia?", "Poland", []], ["w4", "world", "k", "In the Netherlands, what do children leave out for Sinterklaas to fill?", "Their shoes", ["Their hats", "Their buckets", "Their pillowcases"]], ["w7", "world", "t", "Which country gives London a giant Christmas tree every year?", "Norway", ["Canada", "Russia"]], ["w8", "world", "t", "“Joyeux Noël” is “Merry Christmas” in which language?", "French", []], ["w9", "world", "t", "Decorated Christmas trees started in which country?", "Germany", ["Mexico", "Japan"]], ["w10", "world", "t", "In Italy, who flies on a broomstick bringing gifts in January?", "La Befana, a kindly witch", ["Mrs Claus", "A flying donkey"]], ["w11", "world", "t", "What do people in Ukraine put on their trees for good luck?", "Spider webs", ["Seashells", "Socks"]], ["w12", "world", "t", "How many mischievous Yule Lads visit children in Iceland?", "13", ["3", "24"]], ["w13", "world", "t", "Christmas Island is a territory of which country?", "Australia", ["Norway", "Finland"]], ["w14", "world", "t", "In Catalonia, children hit something with sticks until it “poops” out presents. What is it?", "A wooden log", ["A snowman", "A turkey"]], ["w15", "world", "g", "On what date do Russian Orthodox Christians celebrate Christmas?", "7 January", []], ["w16", "world", "g", "Which Swedish town builds a giant straw goat that keeps getting burned down?", "Gävle", []], ["w17", "world", "g", "“Feliz Natal” is “Merry Christmas” in which language?", "Portuguese", []], ["w18", "world", "g", "In which capital city do people roller-skate to church at Christmas?", "Caracas, Venezuela", []], ["w19", "world", "g", "The poinsettia comes from which country?", "Mexico", []], ["w20", "world", "g", "Which horned creature scares naughty children in Austria?", "Krampus", []], ["w21", "world", "g", "Rovaniemi calls itself Santa's official hometown. Which country is it in?", "Finland", []], ["w22", "world", "g", "The Philippines starts celebrating Christmas in which month?", "September", []], ["t7", "santa", "t", "How many reindeer does Santa have, counting Rudolph?", "Nine", ["Eight", "Twelve"]], ["t8", "santa", "t", "Which reindeer shares a name with a Valentine's Day figure?", "Cupid", []], ["t9", "santa", "t", "Which plant do people kiss under at Christmas?", "Mistletoe", ["Holly", "Ivy"]], ["t10", "santa", "t", "Which of Santa's reindeer has a name starting with V?", "Vixen", []], ["t11", "santa", "t", "Finish this other name for Santa: Kris…", "Kringle", []], ["t12", "santa", "t", "What is 26 December called in the UK?", "Boxing Day", ["Stocking Day", "Leftover Day"]], ["t13", "santa", "t", "What three gifts did the wise men bring?", "Gold, frankincense and myrrh", []], ["t14", "santa", "t", "How many doors does a standard Advent calendar have?", "24", ["12", "31"]], ["t15", "santa", "g", "Which poem gave us the names of eight of Santa's reindeer?", "A Visit from St Nicholas ('Twas the Night Before Christmas)", []], ["t16", "santa", "g", "Name at least seven of Santa's nine reindeer.", "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, Rudolph", []], ["t17", "santa", "g", "Donner and Blitzen are German for which two things?", "Thunder and lightning", []], ["t18", "santa", "g", "What does the Latin root of the word Advent mean?", "Coming, or arrival", []], ["t19", "santa", "g", "In which decade was A Christmas Carol published?", "The 1840s (1843)", []], ["t20", "santa", "g", "Name the three Christmas spirits who visit Scrooge.", "Past, Present and Yet to Come", []], ["t21", "santa", "g", "Saint Nicholas was a bishop in what is now which country?", "Turkey", []], ["t22", "santa", "g", "Which royal couple helped make Christmas trees popular in Britain?", "Queen Victoria and Prince Albert", []], ["a2", "act", "k", "Act out: Santa stuck in a chimney", "", []], ["a7", "act", "t", "Act out: untangling the Christmas lights", "", []], ["a8", "act", "t", "Act out: opening a present you hate but pretending to love it", "", []], ["a9", "act", "t", "Act out the film: Home Alone", "", []], ["a10", "act", "t", "Act out: ice skating for the very first time", "", []], ["a11", "act", "t", "Act out: getting stuck to the tape while wrapping a present", "", []], ["a12", "act", "t", "Hum: Rudolph the Red-Nosed Reindeer", "", []], ["a13", "act", "t", "Act out: an elf who is late for work", "", []], ["a14", "act", "t", "Act out: a snowball fight", "", []], ["a15", "act", "g", "Act out: getting a tree that is far too big through the door", "", []], ["a16", "act", "g", "Act out: falling asleep in front of the TV after Christmas dinner", "", []], ["a17", "act", "g", "Act out the film: Die Hard", "", []], ["a18", "act", "g", "Hum: Winter Wonderland", "", []], ["a19", "act", "g", "Act out: finding the last parking space on Christmas Eve", "", []], ["a20", "act", "g", "Act out: cooking Christmas dinner when everything goes wrong", "", []], ["a21", "act", "g", "Hum: Last Christmas", "", []], ["a22", "act", "g", "Act out the story: A Christmas Carol", "", []], ["z1", "tie", "a", "How many gifts are given in total across The Twelve Days of Christmas?", "364", []], ["z2", "tie", "a", "Christmas Day is which day of the year, counting from 1 January, when it isn't a leap year?", "359", []], ["z3", "tie", "a", "How many minutes are there in twelve days?", "17,280", []], ["m31", "mov", "k", "In The Grinch, what is the name of the kind little girl in Whoville?", "Cindy Lou", ["Lucy", "Clara", "Matilda"]], ["m32", "mov", "k", "In Home Alone, what does Kevin swing down the stairs at the burglars?", "Paint cans", ["Bowling balls", "Christmas puddings", "Suitcases"]], ["m33", "mov", "k", "In Elf, what big surprise does Buddy find out about himself?", "He is really a human", ["He is really a reindeer", "He is Santa’s brother", "He is 1,000 years old"]], ["m34", "mov", "k", "In The Polar Express, who can hear Santa’s bell ring?", "People who believe in Santa", ["Only grown-ups", "Only the train driver", "People with good hearing"]], ["m35", "mov", "k", "In Frozen, what is the giant snow monster called?", "Marshmallow", ["Snowflake", "Blizzard", "Sven"]], ["m36", "mov", "k", "In Stick Man, who does Stick Man help when he is stuck in a chimney?", "Santa", ["A squirrel", "A robin", "An elf"]], ["m37", "mov", "k", "In The Snowman, how do the boy and the Snowman travel to the North Pole?", "They fly", ["By train", "By sleigh", "By boat"]], ["s31", "song", "k", "In We Wish You a Merry Christmas, which pudding do the singers ask for?", "Figgy pudding", ["Rice pudding", "Sticky toffee pudding", "Chocolate pudding"]], ["s32", "song", "k", "Finish the line: “While shepherds watched their…”", "“…flocks by night”", ["“…sheep all day”", "“…clocks at night”", "“…star so bright”"]], ["s33", "song", "k", "Finish the line: “Bells on… ring, making spirits bright”", "Bobtails", ["Rooftops", "Reindeer", "Snowmen"]], ["s34", "song", "k", "Finish the line: “The little Lord Jesus laid down his sweet…”", "Head", ["Lamb", "Toys", "Blanket"]], ["s35", "song", "k", "In the song, what makes Frosty the Snowman come to life?", "A magic hat", ["A magic scarf", "A magic carrot", "A shooting star"]], ["s36", "song", "k", "In The Twelve Days of Christmas, what are the eight maids doing?", "Milking", ["Dancing", "Singing", "Baking"]], ["s37", "song", "k", "Finish the line: “We three kings of Orient are, bearing gifts we traverse…”", "Afar", ["By car", "The stars", "In the dark"]], ["f31", "food", "k", "What is inside a mince pie today?", "Dried fruit and spices", ["Minced beef", "Mashed potato", "Melted chocolate"]], ["f32", "food", "k", "What are pigs in blankets?", "Sausages wrapped in bacon", ["Ham in pastry", "Pancakes with jam", "Marzipan pigs"]], ["f33", "food", "k", "What was traditionally hidden inside a Christmas pudding for luck?", "A silver coin", ["A button", "A gold star", "A walnut shell"]], ["f34", "food", "k", "The shape of a candy cane is said to copy which tool?", "A shepherd’s crook", ["A fishing rod", "An umbrella", "A coat hook"]], ["f35", "food", "k", "Where does a parsnip grow?", "Under the ground", ["On a tree", "On a bush", "In a pond"]], ["f36", "food", "k", "Raisins in a Christmas cake are dried what?", "Grapes", ["Cherries", "Blueberries", "Plums"]], ["f37", "food", "k", "Which spice comes from a tree’s bark and is often sold in sticks?", "Cinnamon", ["Ginger", "Pepper", "Nutmeg"]], ["w31", "world", "k", "“Feliz Navidad” is “Merry Christmas” in which language?", "Spanish", ["French", "German", "Welsh"]], ["w32", "world", "k", "What do French children call Father Christmas?", "Père Noël", ["Babbo Natale", "Señor Santa", "Weihnachtsmann"]], ["w33", "world", "k", "Which animal would you never meet in the wild at the North Pole?", "A penguin", ["A polar bear", "An Arctic fox", "A walrus"]], ["w34", "world", "k", "Which ocean is at the North Pole?", "The Arctic Ocean", ["The Pacific Ocean", "The Atlantic Ocean", "The Indian Ocean"]], ["w35", "world", "k", "In Mexico, what do children hit with a stick until sweets fall out?", "A piñata", ["A sombrero", "A snowman", "A maraca"]], ["w36", "world", "k", "In December it is winter in the UK. What season is it in New Zealand?", "Summer", ["Winter", "Spring", "Autumn"]], ["w37", "world", "k", "How does Sinterklaas arrive in the Netherlands each year?", "By steamboat", ["By submarine", "By hot-air balloon", "On a camel"]], ["t31", "santa", "k", "Which of these is NOT one of Santa’s reindeer?", "Dazzler", ["Dasher", "Comet", "Prancer"]], ["t32", "santa", "k", "Which of Santa’s reindeer is named after something you see in space?", "Comet", ["Vixen", "Dancer", "Cupid"]], ["t33", "santa", "k", "How many points does a snowflake usually have?", "Six", ["Four", "Five", "Ten"]], ["t34", "santa", "k", "What does Scrooge love to say?", "“Bah! Humbug!”", ["“Ho, ho, ho!”", "“Fee-fi-fo-fum!”", "“Abracadabra!”"]], ["t35", "santa", "k", "In the Christmas story, which town was Jesus born in?", "Bethlehem", ["Nazareth", "Jerusalem", "Rome"]], ["t36", "santa", "k", "Which plant has prickly leaves and red berries?", "Holly", ["Ivy", "Mistletoe", "Fir"]], ["t37", "santa", "k", "How many days are there from Christmas Day to New Year’s Day?", "Seven", ["Five", "Ten", "Twelve"]], ["t38", "santa", "k", "What is the name for the four weeks before Christmas?", "Advent", ["Easter", "Harvest", "Yuletime"]], ["a31", "act", "k", "Act out: wrapping a puppy that won’t keep still", "", []], ["a32", "act", "k", "Act out: a reindeer who is scared of heights", "", []], ["a33", "act", "k", "Act out: a snowman slowly melting in the sun", "", []], ["a34", "act", "k", "Act out: an elf whose toy machine has gone wrong", "", []], ["a35", "act", "k", "Act out: eating a sprout you think is disgusting, but being polite", "", []], ["a36", "act", "k", "Act out: a robin looking for worms in the snow", "", []], ["a37", "act", "k", "Hum: We Wish You a Merry Christmas", "", []], ["p1", "pic", "k", "It starts very close up. What is it?", "A robin", ["A gingerbread man", "A reindeer", "A fox"], {"a": "robin", "w": "zoom", "x": 42, "y": 56, "z": 9}], ["p2", "pic", "k", "It starts very close up. What is it?", "A Christmas pudding", ["A yule log", "A reindeer", "A chocolate cake"], {"a": "pudding", "w": "zoom", "x": 56, "y": 60, "z": 9}], ["p3", "pic", "k", "It starts very close up. What is it?", "A Christmas cracker", ["A stocking", "A present", "Santa’s hat"], {"a": "cracker", "w": "zoom", "x": 50, "y": 42, "z": 9}], ["p4", "pic", "k", "It starts very close up. What is it?", "A reindeer", ["A gingerbread man", "A yule log", "A teddy bear"], {"a": "deer", "w": "zoom", "x": 50, "y": 83, "z": 9}], ["p5", "pic", "k", "How many robins can you count?", "12", ["10", "11", "14"], {"a": "birds", "w": "plain"}], ["p6", "pic", "k", "What colour was the snowman’s scarf?", "Blue", ["Red", "Green", "Yellow"], {"a": "party", "w": "memory"}], ["p7", "pic", "k", "What was underneath the snowman?", "The cracker", ["The present", "The pudding", "The penguin"], {"a": "party", "w": "memory"}], ["p8", "pic", "k", "Whose shadow is this?", "A nutcracker", ["A snowman", "An elf", "A robot"], {"a": "nutcracker", "w": "shadow"}], ["p9", "pic", "k", "Santa’s “official” home town is in the country with this flag. Which country?", "Finland", ["Greece", "Scotland", "Iceland"], {"a": "finland", "w": "plain"}], ["p21", "pic", "t", "It starts very close up. What is it?", "A Brussels sprout", [], {"a": "sprout", "w": "zoom", "x": 50, "y": 55, "z": 11}], ["p22", "pic", "t", "It starts very close up. What is it?", "A mince pie", [], {"a": "mincepie", "w": "zoom", "x": 34, "y": 68, "z": 11}], ["p23", "pic", "t", "It starts very close up. What is it?", "A nutcracker", [], {"a": "nutcracker", "w": "zoom", "x": 50, "y": 70, "z": 11}], ["p24", "pic", "t", "It starts very close up. What is it?", "Holly", [], {"a": "holly", "w": "zoom", "x": 68, "y": 42, "z": 11}], ["p25", "pic", "t", "What plant is this the shadow of?", "Mistletoe", ["Holly", "Ivy", "A poinsettia"], {"a": "mistletoe", "w": "shadow"}], ["p26", "pic", "t", "What was in the very middle?", "A candle", [], {"a": "shelf", "w": "memory"}], ["p27", "pic", "t", "What colour was the bow on the candy cane?", "Green", [], {"a": "shelf", "w": "memory"}], ["p28", "pic", "t", "Thirteen Yule Lads visit children in the country with this flag. Which country?", "Iceland", ["Norway", "Denmark", "Finland"], {"a": "iceland", "w": "plain"}], ["p29", "pic", "t", "The country with this flag sends London a giant Christmas tree. Which country?", "Norway", [], {"a": "norway", "w": "plain"}], ["p41", "pic", "g", "It starts very close up. What is it?", "A poinsettia", [], {"a": "poinsettia", "w": "zoom", "x": 50, "y": 82, "z": 14}], ["p42", "pic", "g", "It starts very close up. What is it?", "A yule log", [], {"a": "yulelog", "w": "zoom", "x": 50, "y": 68, "z": 14}], ["p43", "pic", "g", "It starts very close up. What is it?", "Mistletoe", [], {"a": "mistletoe", "w": "zoom", "x": 30, "y": 72, "z": 14}], ["p44", "pic", "g", "It starts very close up. What is it?", "A candle", [], {"a": "candle", "w": "zoom", "x": 47, "y": 62, "z": 14}], ["p45", "pic", "g", "Name at least seven of the nine things.", "Nutcracker, tree, sleigh, penguin, gingerbread man, cracker, reindeer, holly, mince pie", [], {"a": "attic", "w": "memory"}], ["p46", "pic", "g", "What was in the bottom right-hand corner?", "A mince pie", [], {"a": "attic", "w": "memory"}], ["p47", "pic", "g", "What was directly to the left of the candle?", "A robin", [], {"a": "shelf", "w": "memory"}], ["p48", "pic", "g", "People here share a twelve-dish Christmas Eve supper called Wigilia. Which country?", "Poland", [], {"a": "poland", "w": "plain"}], ["p49", "pic", "g", "Spider webs on the tree bring good luck in the country with this flag. Which country?", "Ukraine", [], {"a": "ukraine", "w": "plain"}], ["e1", "emo", "k", "Which song? 👑👑👑⭐🐪", "We Three Kings", ["Away in a Manger", "The Twelve Days of Christmas", "Joy to the World"]], ["e2", "emo", "k", "Which song? 🔴👃🦌", "Rudolph the Red-Nosed Reindeer", ["Jingle Bells", "Frosty the Snowman", "Let It Snow"]], ["e3", "emo", "k", "Which film? 🚂❄️🔔", "The Polar Express", ["Frozen", "Arthur Christmas", "Home Alone"]], ["e4", "emo", "k", "Which film? 👦🏠😱", "Home Alone", ["The Snowman", "Elf", "The Polar Express"]], ["e5", "emo", "k", "Which film? 👭❄️🏰⛄", "Frozen", ["The Snowman", "Nativity!", "The Grinch"]], ["e6", "emo", "k", "Which song? 1️⃣2️⃣📅🎁", "The Twelve Days of Christmas", ["Jingle Bells", "We Three Kings", "Deck the Halls"]], ["e7", "emo", "k", "Which song? 🤫🌙", "Silent Night", ["Away in a Manger", "O Holy Night", "White Christmas"]], ["e8", "emo", "k", "Which song? ⛄🎩💃", "Frosty the Snowman", ["Winter Wonderland", "Let It Snow", "Jingle Bells"]], ["e21", "emo", "t", "Which film? 🧝🗽🍝", "Elf", []], ["e22", "emo", "t", "Which film? 🎃👑💀🎄", "The Nightmare Before Christmas", []], ["e23", "emo", "t", "Which song? 👀👩💋🎅", "I Saw Mommy Kissing Santa Claus", []], ["e24", "emo", "t", "Which song? 🚗🏠🎄", "Driving Home for Christmas", []], ["e25", "emo", "t", "Which story? 👴💰👻👻👻", "A Christmas Carol", []], ["e26", "emo", "t", "Which song? 🎅➡️🏙️", "Santa Claus Is Comin' to Town", []], ["e27", "emo", "t", "Which song? 🪨🔄🎄", "Rockin' Around the Christmas Tree", []], ["e28", "emo", "t", "Which song? 🌨️🌨️🌨️👍", "Let It Snow", []], ["e29", "emo", "t", "Which film? 🐸🎩👻🎄", "The Muppet Christmas Carol", []], ["e41", "emo", "g", "Which film? 🏢💥🔫🎄", "Die Hard", []], ["e42", "emo", "g", "Which film? 👼🔔🌉", "It's a Wonderful Life", []], ["e43", "emo", "g", "Which film? ❤️✈️🇬🇧🎄", "Love Actually", []], ["e44", "emo", "g", "Which song? 🎅👶", "Santa Baby", []], ["e45", "emo", "g", "Which song? ⬅️🎄💔🎁", "Last Christmas", []], ["e46", "emo", "g", "Which song? 🌰🔥", "The Christmas Song (Chestnuts Roasting on an Open Fire)", []], ["e47", "emo", "g", "Which film? 🐾💦🌙👹", "Gremlins", []], ["e48", "emo", "g", "Which song? 👂👼👼🎤", "Hark! The Herald Angels Sing", []], ["e49", "emo", "g", "Which song? 💙🎄", "Blue Christmas", []], ["e50", "emo", "g", "Which film? 🎅📜✍️", "The Santa Clause", []], ["n1", "tune", "k", "Name that tune!", "Silent Night", ["Away in a Manger", "We Three Kings", "Jingle Bells"], {"t": "silent", "w": "normal"}], ["n2", "tune", "k", "Name that tune!", "Deck the Halls", ["Jingle Bells", "Joy to the World", "Frosty the Snowman"], {"t": "deck", "w": "normal"}], ["n3", "tune", "k", "Name that tune!", "Joy to the World", ["Deck the Halls", "Silent Night", "The First Noel"], {"t": "joy", "w": "normal"}], ["n4", "tune", "k", "Name that tune!", "We Three Kings", ["O Christmas Tree", "Good King Wenceslas", "Silent Night"], {"t": "kings", "w": "normal"}], ["n5", "tune", "k", "Name that tune!", "O Christmas Tree", ["We Three Kings", "Away in a Manger", "Deck the Halls"], {"t": "tree", "w": "normal"}], ["n6", "tune", "k", "This one is in a hurry! What’s the tune?", "We Wish You a Merry Christmas", ["Jingle Bells", "Deck the Halls", "The Twelve Days of Christmas"], {"t": "wish", "w": "fast"}], ["n7", "tune", "k", "This one is very sleepy. What’s the tune?", "Jingle Bells", ["Silent Night", "O Christmas Tree", "Joy to the World"], {"t": "jingle", "w": "slow"}], ["n8", "tune", "k", "In this song, what does my true love give me on the first day?", "A partridge in a pear tree", ["Two turtle doves", "A gold ring", "A sleigh ride"], {"t": "twelve", "w": "normal"}], ["n21", "tune", "t", "Name that tune!", "Hark! The Herald Angels Sing", ["O Come, All Ye Faithful", "The First Noel", "Good King Wenceslas"], {"t": "hark", "w": "normal"}], ["n22", "tune", "t", "Name that tune!", "O Come, All Ye Faithful", ["Joy to the World", "Silent Night", "Hark! The Herald Angels Sing"], {"t": "faithful", "w": "normal"}], ["n23", "tune", "t", "Name that tune!", "The First Noel", ["We Three Kings", "O Christmas Tree", "Away in a Manger"], {"t": "noel", "w": "normal"}], ["n24", "tune", "t", "Name that tune!", "Good King Wenceslas", ["God Rest Ye Merry, Gentlemen", "Deck the Halls", "We Three Kings"], {"t": "wences", "w": "normal"}], ["n25", "tune", "t", "Name that tune!", "Carol of the Bells", ["Jingle Bells", "Silver Bells", "Ding Dong Merrily on High"], {"t": "carolbells", "w": "normal"}], ["n26", "tune", "t", "Only the first five notes. What’s the tune?", "We Three Kings", ["Silent Night", "Joy to the World", "Jingle Bells"], {"t": "kings", "w": "start"}], ["n27", "tune", "t", "This is from which ballet, set on Christmas Eve?", "The Nutcracker", ["Swan Lake", "Cinderella", "Sleeping Beauty"], {"t": "sugar", "w": "normal"}], ["n28", "tune", "t", "Which night of the year do people sing this?", "New Year’s Eve", ["Christmas Eve", "Halloween", "Bonfire Night"], {"t": "auld", "w": "normal"}], ["n29", "tune", "t", "Deck the Halls, Jingle Bells or Silent Night? It’s playing backwards!", "Jingle Bells", ["Deck the Halls", "Silent Night"], {"t": "jingle", "w": "back"}], ["n41", "tune", "g", "Name that tune!", "What Child Is This? (or Greensleeves)", [], {"t": "sleeves", "w": "normal"}], ["n42", "tune", "g", "Name that tune!", "In the Bleak Midwinter", [], {"t": "bleak", "w": "normal"}], ["n43", "tune", "g", "Name that tune!", "God Rest Ye Merry, Gentlemen", [], {"t": "godrest", "w": "normal"}], ["n44", "tune", "g", "Name the piece and its composer.", "Dance of the Sugar Plum Fairy, by Tchaikovsky", [], {"t": "sugar", "w": "normal"}], ["n45", "tune", "g", "It’s playing backwards. What’s the tune?", "Joy to the World", [], {"t": "joy", "w": "back"}], ["n46", "tune", "g", "It’s playing backwards. What’s the tune?", "Silent Night", [], {"t": "silent", "w": "back"}], ["n47", "tune", "g", "Only the first five notes. What’s the tune?", "Good King Wenceslas", [], {"t": "wences", "w": "start"}], ["n48", "tune", "g", "Only the first five notes. What’s the tune?", "Hark! The Herald Angels Sing", [], {"t": "hark", "w": "start"}], ["n49", "tune", "g", "Very slow and very deep. What’s the tune?", "Deck the Halls", [], {"t": "deck", "w": "slow"}]], "quiz-gk1.json": [["gk1-geok1", "geo", "k", "Which is the biggest ocean in the world?", "The Pacific", ["The Atlantic", "The Indian", "The Arctic"]], ["gk1-geok2", "geo", "k", "Which country is shaped like a boot?", "Italy", ["Spain", "Greece", "Portugal"]], ["gk1-geok3", "geo", "k", "On which continent would you find Egypt?", "Africa", ["Asia", "Europe", "South America"]], ["gk1-geot1", "geo", "t", "What is the capital of Canada?", "Ottawa", ["Toronto", "Vancouver", "Montreal"]], ["gk1-geot2", "geo", "t", "Mount Kilimanjaro is in which country?", "Tanzania", ["Kenya", "Ethiopia", "Uganda"]], ["gk1-geot3", "geo", "t", "What is the longest river in South America?", "The Amazon", ["The Orinoco", "The Paraná", "The Magdalena"]], ["gk1-geot4", "geo", "t", "Which country has the most people living in it?", "India", ["The United States", "Indonesia", "Brazil"]], ["gk1-geog1", "geo", "g", "What is the smallest country in the world by area?", "Vatican City", []], ["gk1-geog2", "geo", "g", "Which river flows through Baghdad?", "The Tigris", []], ["gk1-geog3", "geo", "g", "Which US state has the longest coastline?", "Alaska", []], ["gk1-geog4", "geo", "g", "Which two countries share the world’s longest land border?", "Canada and the United States", []], ["gk1-entk1", "ent", "k", "In Finding Nemo, what kind of fish is Nemo?", "A clownfish", ["A goldfish", "A pufferfish", "A swordfish"]], ["gk1-entk2", "ent", "k", "In The Lion King, what is Simba’s father called?", "Mufasa", ["Scar", "Zazu", "Timon"]], ["gk1-entk3", "ent", "k", "How many strings does a violin have?", "Four", ["Three", "Six", "Eight"]], ["gk1-entt1", "ent", "t", "In Minecraft, what is a Nether portal’s frame made from?", "Obsidian", ["Iron", "Gold", "Bedrock"]], ["gk1-entt2", "ent", "t", "What position does Harry Potter play in Quidditch?", "Seeker", ["Keeper", "Beater", "Chaser"]], ["gk1-entt3", "ent", "t", "Which country did the pop group ABBA come from?", "Sweden", ["Norway", "Denmark", "The Netherlands"]], ["gk1-entt4", "ent", "t", "In Star Wars, who is Luke Skywalker’s father?", "Darth Vader", ["Obi-Wan Kenobi", "Han Solo", "Emperor Palpatine"]], ["gk1-entg1", "ent", "g", "Who directed Jaws?", "Steven Spielberg", []], ["gk1-entg2", "ent", "g", "Which band released the album Rumours in 1977?", "Fleetwood Mac", []], ["gk1-entg3", "ent", "g", "Which TV soap is set in the fictional London borough of Walford?", "EastEnders", []], ["gk1-entg4", "ent", "g", "Who played Jack in the 1997 film Titanic?", "Leonardo DiCaprio", []], ["gk1-hisk1", "his", "k", "Who built the Great Pyramid at Giza?", "The ancient Egyptians", ["The Romans", "The Vikings", "The ancient Greeks"]], ["gk1-hisk2", "his", "k", "Which ship sank after hitting an iceberg in 1912?", "Titanic", ["Mary Rose", "HMS Victory", "Cutty Sark"]], ["gk1-hisk3", "his", "k", "Who was the first person to walk on the Moon?", "Neil Armstrong", ["Buzz Aldrin", "Tim Peake", "Yuri Gagarin"]], ["gk1-hist1", "his", "t", "In which year did the Second World War end?", "1945", ["1918", "1939", "1955"]], ["gk1-hist2", "his", "t", "How many wives did Henry VIII have?", "Six", ["Four", "Five", "Eight"]], ["gk1-hist3", "his", "t", "Which volcano buried the Roman town of Pompeii?", "Vesuvius", ["Etna", "Krakatoa", "Stromboli"]], ["gk1-hist4", "his", "t", "In what kind of shop did the Great Fire of London start?", "A bakery", ["A butcher’s", "A candle maker’s", "A blacksmith’s"]], ["gk1-hisg1", "his", "g", "In which year did the Berlin Wall fall?", "1989", []], ["gk1-hisg2", "his", "g", "Which English king sealed Magna Carta?", "King John", []], ["gk1-hisg3", "his", "g", "Who was the UK’s first woman prime minister?", "Margaret Thatcher", []], ["gk1-hisg4", "his", "g", "Which ship carried the Pilgrims to America in 1620?", "The Mayflower", []], ["gk1-artk1", "art", "k", "Who wrote Matilda?", "Roald Dahl", ["Julia Donaldson", "David Walliams", "Dr Seuss"]], ["gk1-artk2", "art", "k", "Which two paint colours mix to make green?", "Blue and yellow", ["Red and yellow", "Blue and red", "Red and white"]], ["gk1-artk3", "art", "k", "In the C. S. Lewis story, which land is reached through a wardrobe?", "Narnia", ["Neverland", "Wonderland", "Oz"]], ["gk1-artt1", "art", "t", "Who painted the Mona Lisa?", "Leonardo da Vinci", ["Vincent van Gogh", "Pablo Picasso", "Michelangelo"]], ["gk1-artt2", "art", "t", "Which detective lives at 221B Baker Street?", "Sherlock Holmes", ["Hercule Poirot", "Alex Rider", "Tintin"]], ["gk1-artt3", "art", "t", "What is the Japanese art of folding paper called?", "Origami", ["Ikebana", "Haiku", "Manga"]], ["gk1-artt4", "art", "t", "In The Hunger Games, who takes her sister’s place?", "Katniss Everdeen", ["Effie Trinket", "Johanna Mason", "Rue"]], ["gk1-artg1", "art", "g", "Who wrote Frankenstein?", "Mary Shelley", []], ["gk1-artg2", "art", "g", "Who painted The Starry Night?", "Vincent van Gogh", []], ["gk1-artg3", "art", "g", "Iago is the villain in which Shakespeare play?", "Othello", []], ["gk1-artg4", "art", "g", "In Animal Farm, what is the name of the pig who takes charge?", "Napoleon", []], ["gk1-scik1", "sci", "k", "Which planet is closest to the Sun?", "Mercury", ["Venus", "Mars", "Earth"]], ["gk1-scik2", "sci", "k", "What is a baby kangaroo called?", "A joey", ["A kit", "A cub", "A calf"]], ["gk1-scik3", "sci", "k", "Which gas in the air do our bodies need to stay alive?", "Oxygen", ["Helium", "Carbon dioxide", "Neon"]], ["gk1-scit1", "sci", "t", "What is the chemical symbol for gold?", "Au", ["Ag", "Go", "Gd"]], ["gk1-scit2", "sci", "t", "What is the largest organ of the human body?", "The skin", ["The liver", "The lungs", "The heart"]], ["gk1-scit3", "sci", "t", "How many hearts does an octopus have?", "Three", ["One", "Two", "Eight"]], ["gk1-scit4", "sci", "t", "Which of these is the hardest?", "Diamond", ["Granite", "Quartz", "Iron"]], ["gk1-scig1", "sci", "g", "What does DNA stand for?", "Deoxyribonucleic acid", []], ["gk1-scig2", "sci", "g", "Which planet spins tipped over on its side?", "Uranus", []], ["gk1-scig3", "sci", "g", "Which gas makes up most of the Earth’s atmosphere?", "Nitrogen", []], ["gk1-scig4", "sci", "g", "Who discovered penicillin in 1928?", "Alexander Fleming", []], ["gk1-spok1", "spo", "k", "How many players from one football team are on the pitch at kick-off?", "11", ["9", "10", "12"]], ["gk1-spok2", "spo", "k", "In which sport might you see a slam dunk?", "Basketball", ["Volleyball", "Tennis", "Hockey"]], ["gk1-spok3", "spo", "k", "How many rings are on the Olympic flag?", "Five", ["Four", "Six", "Seven"]], ["gk1-spot1", "spo", "t", "In chess, which piece only moves diagonally?", "The bishop", ["The rook", "The knight", "The queen"]], ["gk1-spot2", "spo", "t", "In which sport do England and Australia play for the Ashes?", "Cricket", ["Rugby", "Golf", "Hockey"]], ["gk1-spot3", "spo", "t", "What is the most you can score with a single dart?", "60", ["50", "100", "180"]], ["gk1-spot4", "spo", "t", "In ten-pin bowling, what are three strikes in a row called?", "A turkey", ["A hat-trick", "An eagle", "A spare"]], ["gk1-spog1", "spo", "g", "How many points is a try worth in rugby union?", "Five", []], ["gk1-spog2", "spo", "g", "Which city hosted the first modern Olympic Games, in 1896?", "Athens", []], ["gk1-spog3", "spo", "g", "Which tennis Grand Slam is played on clay?", "The French Open", []], ["gk1-spog4", "spo", "g", "In golf, what is two under par on a single hole called?", "An eagle", []]], "quiz-kids1.json": [["kids1-anik1", "ani", "k", "What is a group of lions called?", "A pride", ["A pack", "A herd", "A flock"]], ["kids1-anik2", "ani", "k", "Which bird can’t fly but runs faster than any other?", "The ostrich", ["The penguin", "The emu", "The kiwi"]], ["kids1-anik3", "ani", "k", "What does a giant panda mostly eat?", "Bamboo", ["Fish", "Honey", "Bananas"]], ["kids1-anik4", "ani", "k", "How many legs does an insect have?", "Six", ["Four", "Eight", "Ten"]], ["kids1-anik5", "ani", "k", "What is the biggest animal that has ever lived?", "The blue whale", ["Tyrannosaurus rex", "The African elephant", "The great white shark"]], ["kids1-anit1", "ani", "t", "What is a group of crows called?", "A murder", ["A gaggle", "A swarm", "A pride"]], ["kids1-anit2", "ani", "t", "Which of these mammals lays eggs?", "The platypus", ["The bat", "The hedgehog", "The sloth"]], ["kids1-anit3", "ani", "t", "Which animal has black skin under its pale fur?", "The polar bear", ["The Arctic fox", "The mountain hare", "The white tiger"]], ["kids1-anit4", "ani", "t", "What do we call an animal that only eats plants?", "A herbivore", ["A carnivore", "An omnivore", "An insectivore"]], ["kids1-anit5", "ani", "t", "How do most bats find insects in the dark?", "Echolocation", ["Smell", "Magnetism", "Glowing eyes"]], ["kids1-anit6", "ani", "t", "What is a male honeybee called?", "A drone", ["A worker", "A soldier", "A king"]], ["kids1-spck1", "spc", "k", "Which planet is famous for its bright, wide rings?", "Saturn", ["Mars", "Venus", "Mercury"]], ["kids1-spck2", "spc", "k", "What is the Sun?", "A star", ["A planet", "A moon", "A comet"]], ["kids1-spck3", "spc", "k", "How many planets are in our solar system?", "Eight", ["Seven", "Nine", "Ten"]], ["kids1-spck4", "spc", "k", "Which of these will stick to a magnet?", "An iron nail", ["A wooden spoon", "A plastic brick", "A glass marble"]], ["kids1-spck5", "spc", "k", "Which planet is nicknamed the Red Planet?", "Mars", ["Jupiter", "Venus", "Neptune"]], ["kids1-spct1", "spc", "t", "At sea level, water boils at how many degrees Celsius?", "100", ["50", "90", "150"]], ["kids1-spct2", "spc", "t", "What is the longest bone in the human body?", "The thigh bone (femur)", ["The shin bone", "The upper arm bone", "The collarbone"]], ["kids1-spct3", "spc", "t", "What is the chemical formula for water?", "H₂O", ["CO₂", "O₂", "NaCl"]], ["kids1-spct4", "spc", "t", "Which star is closest to Earth?", "The Sun", ["Sirius", "The North Star", "Proxima Centauri"]], ["kids1-spct5", "spc", "t", "What is the process plants use to make their food?", "Photosynthesis", ["Digestion", "Evaporation", "Condensation"]], ["kids1-spct6", "spc", "t", "Which scientist worked out the laws of gravity, in a story about a falling apple?", "Isaac Newton", ["Albert Einstein", "Charles Darwin", "Marie Curie"]], ["kids1-scrk1", "scr", "k", "In Moana, what is the demigod with the magic fish hook called?", "Maui", ["Tamatoa", "Heihei", "Tui"]], ["kids1-scrk2", "scr", "k", "In Encanto, who do the family not talk about?", "Bruno", ["Luisa", "Félix", "Camilo"]], ["kids1-scrk3", "scr", "k", "Which Pokémon is yellow with a tail like a lightning bolt?", "Pikachu", ["Charmander", "Squirtle", "Eevee"]], ["kids1-scrk4", "scr", "k", "What is the name of Super Mario’s brother?", "Luigi", ["Wario", "Yoshi", "Toad"]], ["kids1-scrk5", "scr", "k", "In Despicable Me, which fruit do the Minions love?", "Bananas", ["Apples", "Oranges", "Strawberries"]], ["kids1-scrt1", "scr", "t", "In Minecraft, which monster sneaks up and explodes?", "A creeper", ["An enderman", "A zombie", "A skeleton"]], ["kids1-scrt2", "scr", "t", "In Inside Out, which emotion is red?", "Anger", ["Fear", "Disgust", "Sadness"]], ["kids1-scrt3", "scr", "t", "What is Spider-Man’s real name?", "Peter Parker", ["Bruce Wayne", "Clark Kent", "Tony Stark"]], ["kids1-scrt4", "scr", "t", "In How to Train Your Dragon, what is Hiccup’s dragon called?", "Toothless", ["Stormfly", "Meatlug", "Smaug"]], ["kids1-scrt5", "scr", "t", "In Marvel films, which metal is Captain America’s shield made from?", "Vibranium", ["Adamantium", "Titanium", "Silver"]], ["kids1-scrt6", "scr", "t", "In The Incredibles, what is Dash’s superpower?", "Super speed", ["Super strength", "Turning invisible", "Flying"]], ["kids1-stok1", "sto", "k", "In Charlie and the Chocolate Factory, what is hidden in five chocolate bars?", "Golden tickets", ["Magic beans", "Gold coins", "Secret maps"]], ["kids1-stok2", "sto", "k", "Which bear lives in the Hundred Acre Wood?", "Winnie-the-Pooh", ["Paddington", "Baloo", "Rupert"]], ["kids1-stok3", "sto", "k", "What does Paddington keep under his hat?", "A marmalade sandwich", ["A jam tart", "A pot of honey", "A train ticket"]], ["kids1-stok4", "sto", "k", "What is Cinderella’s coach made from?", "A pumpkin", ["An apple", "A turnip", "A melon"]], ["kids1-stok5", "sto", "k", "Which clever animal tricks the Gruffalo?", "A mouse", ["An owl", "A fox", "A snake"]], ["kids1-stot1", "sto", "t", "How many books are in the main Harry Potter series?", "Seven", ["Six", "Eight", "Nine"]], ["kids1-stot2", "sto", "t", "Who wrote Gangsta Granny?", "David Walliams", ["Jeff Kinney", "Jacqueline Wilson", "Dav Pilkey"]], ["kids1-stot3", "sto", "t", "Who writes the diary in Diary of a Wimpy Kid?", "Greg Heffley", ["Rowley Jefferson", "Rodrick Heffley", "Nate Wright"]], ["kids1-stot4", "sto", "t", "Which Greek god is Percy Jackson’s father?", "Poseidon", ["Zeus", "Hades", "Apollo"]], ["kids1-stot5", "sto", "t", "What kind of creature is Bilbo Baggins?", "A hobbit", ["A dwarf", "An elf", "A wizard"]], ["kids1-stot6", "sto", "t", "In Alice’s Adventures in Wonderland, who is worried about being late?", "The White Rabbit", ["The Cheshire Cat", "The March Hare", "The Dormouse"]], ["kids1-wldk1", "wld", "k", "Wild kangaroos live in which country?", "Australia", ["Brazil", "Canada", "South Africa"]], ["kids1-wldk2", "wld", "k", "What is the capital city of Scotland?", "Edinburgh", ["Glasgow", "Aberdeen", "Cardiff"]], ["kids1-wldk3", "wld", "k", "Which is the coldest continent?", "Antarctica", ["Europe", "Asia", "North America"]], ["kids1-wldk4", "wld", "k", "Which country does sushi come from?", "Japan", ["Thailand", "Italy", "Mexico"]], ["kids1-wldk5", "wld", "k", "What three colours are on the French flag?", "Blue, white and red", ["Green, white and red", "Black, red and yellow", "Green, white and orange"]], ["kids1-wldt1", "wld", "t", "What is the main language spoken in Brazil?", "Portuguese", ["Spanish", "English", "French"]], ["kids1-wldt2", "wld", "t", "What money is used in Japan?", "The yen", ["The won", "The dollar", "The rupee"]], ["kids1-wldt3", "wld", "t", "Machu Picchu is an ancient city in which country?", "Peru", ["Mexico", "Chile", "Egypt"]], ["kids1-wldt4", "wld", "t", "What is the largest country in the world by area?", "Russia", ["Canada", "China", "The United States"]], ["kids1-wldt5", "wld", "t", "Which sea lies between Europe and North Africa?", "The Mediterranean", ["The Black Sea", "The Red Sea", "The Baltic Sea"]], ["kids1-wldt6", "wld", "t", "In which city is the Colosseum?", "Rome", ["Athens", "Paris", "Madrid"]], ["kids1-brnk1", "brn", "k", "What is 7 × 3?", "21", ["18", "24", "27"]], ["kids1-brnk2", "brn", "k", "How many sides does a hexagon have?", "Six", ["Five", "Seven", "Eight"]], ["kids1-brnk3", "brn", "k", "What gets wetter the more it dries?", "A towel", ["An umbrella", "A puddle", "A hairdryer"]], ["kids1-brnk4", "brn", "k", "What is half of 50?", "25", ["15", "20", "30"]], ["kids1-brnk5", "brn", "k", "Which of these months has only 30 days?", "September", ["August", "December", "May"]], ["kids1-brnt1", "brn", "t", "What comes next? 1, 1, 2, 3, 5, 8, …", "13", ["11", "12", "16"]], ["kids1-brnt2", "brn", "t", "What has lots of keys but can’t open a door?", "A piano", ["A map", "A clock", "A jailer"]], ["kids1-brnt3", "brn", "t", "What is 25% of 80?", "20", ["15", "25", "40"]], ["kids1-brnt4", "brn", "t", "How many degrees are in a right angle?", "90", ["45", "180", "360"]], ["kids1-brnt5", "brn", "t", "You overtake the runner in second place. What place are you in now?", "Second", ["First", "Third", "Last"]], ["kids1-brnt6", "brn", "t", "In the UK, what do we call a shape with four sides and just one pair of parallel sides?", "A trapezium", ["A rhombus", "A kite", "A parallelogram"]]], "quiz-xmas-kids.json": [["xk-genk1", "gen", "k", "How many legs does a spider have?", "Eight", ["Six", "Ten", "Twelve"]], ["xk-genk2", "gen", "k", "Which is the tallest animal in the world?", "The giraffe", ["The elephant", "The ostrich", "The polar bear"]], ["xk-genk3", "gen", "k", "How many colours are in a rainbow?", "Seven", ["Five", "Six", "Ten"]], ["xk-genk4", "gen", "k", "What is the capital city of England?", "London", ["Paris", "Manchester", "Edinburgh"]], ["xk-genk5", "gen", "k", "How many months are there in a year?", "Twelve", ["Ten", "Seven", "Fifty-two"]], ["xk-genk6", "gen", "k", "Which shape has five sides?", "A pentagon", ["A hexagon", "A triangle", "A square"]], ["xk-genk7", "gen", "k", "What do bees collect from flowers to make honey?", "Nectar", ["Petals", "Seeds", "Rainwater"]], ["xk-genk8", "gen", "k", "Which instrument has black and white keys?", "The piano", ["The violin", "The drum", "The trumpet"]], ["xk-gent1", "gen", "t", "What is the capital of Australia?", "Canberra", ["Sydney", "Melbourne", "Perth"]], ["xk-gent2", "gen", "t", "How many sides does an octagon have?", "Eight", ["Six", "Seven", "Ten"]], ["xk-gent3", "gen", "t", "Who painted the ceiling of the Sistine Chapel?", "Michelangelo", ["Leonardo da Vinci", "Raphael", "Pablo Picasso"]], ["xk-gent4", "gen", "t", "What is the tallest mountain on Earth above sea level?", "Mount Everest", ["K2", "Kilimanjaro", "Mont Blanc"]], ["xk-gent5", "gen", "t", "How many strings does a standard guitar have?", "Six", ["Four", "Five", "Eight"]], ["xk-gent6", "gen", "t", "In which country are the ancient pyramids of Giza?", "Egypt", ["Mexico", "Greece", "Peru"]], ["xk-gent7", "gen", "t", "What is the smallest prime number?", "2", ["0", "1", "3"]], ["xk-gent8", "gen", "t", "Which ocean lies between Europe and North America?", "The Atlantic", ["The Pacific", "The Indian", "The Arctic"]], ["xk-gent9", "gen", "t", "In which city would you find the Statue of Liberty?", "New York", ["Washington DC", "Los Angeles", "Chicago"]], ["xk-gent10", "gen", "t", "How many minutes are there in two and a half hours?", "150", ["120", "130", "250"]], ["xk-natk1", "nat", "k", "What does a caterpillar turn into?", "A butterfly", ["A bee", "A worm", "A spider"]], ["xk-natk2", "nat", "k", "What do you call a baby frog?", "A tadpole", ["A kitten", "A calf", "A chick"]], ["xk-natk3", "nat", "k", "Which part of a plant grows under the ground?", "The roots", ["The leaves", "The petals", "The stem"]], ["xk-natk4", "nat", "k", "Which of these is a star?", "The Sun", ["The Moon", "Mars", "Earth"]], ["xk-natk5", "nat", "k", "Which bird can’t fly but is a brilliant swimmer?", "The penguin", ["The owl", "The robin", "The eagle"]], ["xk-natk6", "nat", "k", "Which season comes straight after winter?", "Spring", ["Summer", "Autumn", "Midsummer"]], ["xk-natk7", "nat", "k", "Which sense do you use your ears for?", "Hearing", ["Taste", "Smell", "Touch"]], ["xk-natk8", "nat", "k", "Which animal is known for carrying its home on its back?", "The snail", ["The mouse", "The frog", "The rabbit"]], ["xk-natt1", "nat", "t", "Which gas do plants take in from the air to make food?", "Carbon dioxide", ["Oxygen", "Nitrogen", "Helium"]], ["xk-natt2", "nat", "t", "What is the largest land animal?", "The African elephant", ["The hippopotamus", "The giraffe", "The white rhino"]], ["xk-natt3", "nat", "t", "What is the centre of an atom called?", "The nucleus", ["The electron", "The shell", "The core"]], ["xk-natt4", "nat", "t", "Which planet is closest in size to Earth?", "Venus", ["Mars", "Mercury", "Neptune"]], ["xk-natt5", "nat", "t", "What is the fastest land animal?", "The cheetah", ["The lion", "The horse", "The greyhound"]], ["xk-natt6", "nat", "t", "What force pulls things towards the ground?", "Gravity", ["Magnetism", "Friction", "Electricity"]], ["xk-natt7", "nat", "t", "What kind of animal is a dolphin?", "A mammal", ["A fish", "A reptile", "An amphibian"]], ["xk-natt8", "nat", "t", "How many teeth does an adult usually have, counting wisdom teeth?", "32", ["24", "28", "36"]], ["xk-natt9", "nat", "t", "What is molten rock called once it has erupted from a volcano?", "Lava", ["Magma", "Ash", "Granite"]], ["xk-natt10", "nat", "t", "Which organ pumps blood around your body?", "The heart", ["The lungs", "The liver", "The brain"]], ["xk-tradk1", "trad", "k", "What do people hang up for Santa to fill with presents?", "Stockings", ["Gloves", "Hats", "Scarves"]], ["xk-tradk2", "trad", "k", "What do you open each day in December to count down to Christmas?", "An Advent calendar", ["A diary", "A Christmas card", "A stocking"]], ["xk-tradk3", "trad", "k", "What do people pull at Christmas dinner that goes bang?", "A cracker", ["A balloon", "A wishbone", "A napkin"]], ["xk-tradk4", "trad", "k", "What can you find inside a cracker, along with a joke and a small toy?", "A paper hat", ["A sock", "A carrot", "A candle"]], ["xk-tradk5", "trad", "k", "Which little bird with a red chest is often on Christmas cards?", "The robin", ["The seagull", "The parrot", "The pigeon"]], ["xk-tradk6", "trad", "k", "Which animals pull Santa’s sleigh?", "Reindeer", ["Huskies", "Horses", "Polar bears"]], ["xk-tradk7", "trad", "k", "On which date is Christmas Day?", "25 December", ["24 December", "26 December", "31 December"]], ["xk-tradk8", "trad", "k", "What do carol singers do?", "Sing Christmas songs", ["Deliver presents", "Decorate trees", "Bake mince pies"]], ["xk-tradt1", "trad", "t", "What is the ring of evergreens with candles, lit in the weeks before Christmas?", "An Advent wreath", ["A yule ring", "A holly crown", "A Christmas garland"]], ["xk-tradt2", "trad", "t", "In the carol, what did my true love give me on the second day of Christmas?", "Two turtle doves", ["Two French hens", "Two calling birds", "Two swans a-swimming"]], ["xk-tradt3", "trad", "t", "Who gave the first televised royal Christmas message, in 1957?", "Queen Elizabeth II", ["King George VI", "Queen Victoria", "King Charles III"]], ["xk-tradt4", "trad", "t", "Which Christmas decoration was first made from thin strips of real silver?", "Tinsel", ["Baubles", "Fairy lights", "Paper chains"]], ["xk-tradt5", "trad", "t", "Who invented the Christmas cracker in London in the 1840s?", "Tom Smith", ["Charles Dickens", "Prince Albert", "Thomas Edison"]], ["xk-tradt6", "trad", "t", "Sir Henry Cole sent the very first one in 1843. What was it?", "A Christmas card", ["A Christmas cracker", "An Advent calendar", "A Christmas jumper"]], ["xk-tradt7", "trad", "t", "Which fruit is used to make a Christingle?", "An orange", ["An apple", "A lemon", "A pear"]], ["xk-tradt8", "trad", "t", "Which country is famous for St Lucia’s Day, with a crown of candles, on 13 December?", "Sweden", ["Spain", "Scotland", "Greece"]], ["xk-tradt9", "trad", "t", "What was traditionally burned on the fire at Christmas, and is now a chocolate cake?", "A yule log", ["A figgy pudding", "A gingerbread house", "A Christmas stocking"]], ["xk-tradt10", "trad", "t", "The twelve days of Christmas begin on which day?", "Christmas Day", ["Christmas Eve", "1 December", "New Year’s Day"]], ["xk-filmk1", "film", "k", "Which film do these clues come from? It starts very close up.", "Rudolph the Red-Nosed Reindeer", ["Frosty the Snowman", "The Polar Express", "Bambi"], {"a": "rudolph", "w": "zoom", "x": 22, "y": 16, "z": 10}], ["xk-filmk2", "film", "k", "Which film do these clues come from? It starts very close up.", "Frosty the Snowman", ["Elf", "Home Alone", "The Grinch"], {"a": "frosty", "w": "zoom", "x": 17, "y": 30, "z": 10}], ["xk-filmk3", "film", "k", "Which film do these clues come from? It starts very close up.", "The Polar Express", ["Arthur Christmas", "Elf", "Home Alone"], {"a": "polar", "w": "zoom", "x": 53, "y": 80, "z": 10}], ["xk-filmk4", "film", "k", "Which film do these clues come from? It starts very close up.", "The Nutcracker", ["Toy Story", "Pinocchio", "Elf"], {"a": "nutcracker", "w": "zoom", "x": 50, "y": 70, "z": 10}], ["xk-filmk5", "film", "k", "Which film do these clues come from? It starts very close up.", "Frozen", ["The Polar Express", "The Grinch", "Home Alone"], {"a": "icepalace", "w": "zoom", "x": 50, "y": 18, "z": 10}], ["xk-filmt1", "film", "t", "Which film do these clues come from? It starts very close up.", "Home Alone", [], {"a": "homealone", "w": "zoom", "x": 62, "y": 42, "z": 12}], ["xk-filmt2", "film", "t", "Which film do these clues come from? It starts very close up.", "Elf", [], {"a": "elf", "w": "zoom", "x": 46, "y": 70, "z": 12}], ["xk-filmt3", "film", "t", "Which film do these clues come from? It starts very close up.", "The Grinch (How the Grinch Stole Christmas)", [], {"a": "grinch", "w": "zoom", "x": 26, "y": 46, "z": 12}], ["xk-filmt4", "film", "t", "Which film do these clues come from? It starts very close up.", "The Nightmare Before Christmas", [], {"a": "nightmare", "w": "zoom", "x": 56, "y": 34, "z": 12}], ["xk-filmt5", "film", "t", "Which film do these clues come from? It starts very close up.", "A Christmas Carol (any version, such as The Muppet Christmas Carol)", [], {"a": "carol", "w": "zoom", "x": 70, "y": 88, "z": 12}], ["xk-humk1", "hum", "k", "Hum: Jingle Bells", "", []], ["xk-humk2", "hum", "k", "Hum: We Wish You a Merry Christmas", "", []], ["xk-humk3", "hum", "k", "Hum: Rudolph the Red-Nosed Reindeer", "", []], ["xk-humk4", "hum", "k", "Hum: Away in a Manger", "", []], ["xk-humk5", "hum", "k", "Hum: Frosty the Snowman", "", []], ["xk-humk6", "hum", "k", "Hum: Silent Night", "", []], ["xk-humk7", "hum", "k", "Hum: Santa Claus Is Comin’ to Town", "", []], ["xk-humk8", "hum", "k", "Hum: When Santa Got Stuck Up the Chimney", "", []], ["xk-humt1", "hum", "t", "Hum: Deck the Halls", "", []], ["xk-humt2", "hum", "t", "Hum: Last Christmas", "", []], ["xk-humt3", "hum", "t", "Hum: All I Want for Christmas Is You", "", []], ["xk-humt4", "hum", "t", "Hum: Rockin’ Around the Christmas Tree", "", []], ["xk-humt5", "hum", "t", "Hum: Feliz Navidad", "", []], ["xk-humt6", "hum", "t", "Hum: Let It Snow", "", []], ["xk-humt7", "hum", "t", "Hum: Winter Wonderland", "", []], ["xk-humt8", "hum", "t", "Hum: Jingle Bell Rock", "", []], ["xk-humt9", "hum", "t", "Hum: Merry Christmas Everyone", "", []], ["xk-humt10", "hum", "t", "Hum: The Twelve Days of Christmas", "", []], ["xk-chak1", "cha", "k", "Act out: Riding in Santa’s sleigh", "", []], ["xk-chak2", "cha", "k", "Act out: Making a snow angel", "", []], ["xk-chak3", "cha", "k", "Act out: Unwrapping a huge present", "", []], ["xk-chak4", "cha", "k", "Act out: A reindeer eating a carrot", "", []], ["xk-chak5", "cha", "k", "Act out: An elf making toys", "", []], ["xk-chak6", "cha", "k", "Act out: Pulling a Christmas cracker", "", []], ["xk-chak7", "cha", "k", "Act out: Sledging down a hill", "", []], ["xk-chak8", "cha", "k", "Act out: Santa eating a mince pie", "", []], ["xk-chat1", "cha", "t", "Act out: Santa stuck in a traffic jam", "", []], ["xk-chat2", "cha", "t", "Act out: Wrapping a present with no sticky tape", "", []], ["xk-chat3", "cha", "t", "Act out: A turkey trying to escape Christmas dinner", "", []], ["xk-chat4", "cha", "t", "Act out: The Grinch stealing presents", "", []], ["xk-chat5", "cha", "t", "Act out: Kevin from Home Alone setting a trap", "", []], ["xk-chat6", "cha", "t", "Act out: Buddy the Elf eating spaghetti", "", []], ["xk-chat7", "cha", "t", "Act out: Carrying far too many presents", "", []], ["xk-chat8", "cha", "t", "Act out: A choir singer who has forgotten the words", "", []], ["xk-chat9", "cha", "t", "Act out: Putting the star on a tree that is too tall", "", []], ["xk-chat10", "cha", "t", "Act out: Scrooge counting his money", "", []]]}</script>
+<div id="toast" role="status" hidden></div>
+<script>/* offline copy: changes are kept in this browser */
+{const K={questions:'xmasquiz-docs',quizzes:'familyquiz-quizzes'},m={},cb={};for(const k in K){try{m[k]=JSON.parse(localStorage.getItem(K[k]))||{}}catch(e){m[k]={}}}
+const fire=k=>cb[k]&&cb[k]({docs:Object.entries(m[k]).map(([id,d])=>({id,data:()=>d}))}),put=k=>{localStorage.setItem(K[k],JSON.stringify(m[k]));fire(k)};
+const db={doc:p=>{const [k,i]=p.split('/');return{set:async d=>{m[k][i]=d;put(k)},delete:async()=>{delete m[k][i];put(k)}}},collection:k=>({onSnapshot:f=>{cb[k]=f;fire(k)}})};
+if(!window.claude)window.claude={use:async n=>n==='db'?db:null}}</script>
+<script>/* Pictures and tunes for the quiz. ART: drawings on a 400 x 300 board. TUNES: out-of-copyright melodies as "note:beats". */
+{
+const c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const el=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const l=(d,s,w,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const polar=(x,y,R,a)=>[(x+R*Math.cos(a)).toFixed(1),(y+R*Math.sin(a)).toFixed(1)];
+const HL='M0 0C8 -22 20 -14 26 -30C36 -20 48 -26 56 -36C62 -22 76 -20 88 -20C80 -8 84 2 92 12C76 10 66 16 60 28C50 18 38 20 28 26C22 12 10 12 0 0Z';
+const leaf=(x,y,a,s=1,f='#1d7a43')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${p(HL,f)}${l('M4 0Q46 -10 84 -6','#0f5a2e',3)}</g>`;
+const ART={
+ pudding:{n:'Christmas pudding',s:()=>el(200,262,120,16,'#d9dfe3')+c(200,165,95,'#5a2f1a')+p('M200 260A95 95 0 0 0 290 135Q300 230 200 260Z','#43200f')+many(16,i=>c(130+(i*47)%145,170+(i*29)%72,5+i%3,i%2?'#2c1208':'#8a4d24'))+p('M107 150A95 95 0 0 1 293 150C285 178 268 158 256 172C246 196 230 190 224 168C212 156 200 164 194 184C184 206 168 196 166 172C154 158 142 184 128 172C118 164 114 168 107 150Z','#fff6e2')+p('M130 112A95 95 0 0 1 190 76','none','stroke="#fff" stroke-width="8" stroke-linecap="round"')+leaf(204,72,-28,.8)+leaf(196,72,208,.8,'#23894e')+c(192,64,11,'#d3202f')+c(210,62,11,'#e23b45')+c(201,50,11,'#c0142a')},
+ robin:{n:'A robin',s:()=>l('M185 235V268M215 235V268M172 270H200M202 270H230','#7a5230',5)+p('M285 170L352 200L345 214L275 212Z','#6e4a2c')+el(205,165,92,76,'#8a6039')+el(185,185,66,56,'#f6ebdd')+p('M118 130C130 70 215 70 225 130C232 190 170 215 140 195C120 180 112 160 118 130Z','#e2571e')+p('M126 110C140 66 210 60 226 112C200 92 160 86 126 110Z','#7a5230')+c(160,112,9,'#1d120b')+c(163,109,3,'#fff')+p('M122 118L94 128L124 136Z','#3a2a1c')+p('M215 140C270 130 300 170 286 200C250 215 215 190 215 140Z','#6e4a2c')+l('M235 160Q258 172 276 192M228 176Q246 192 266 200','#583a20',4)},
+ cracker:{n:'A Christmas cracker',s:()=>`<g transform="rotate(-10 200 150)">`+p('M20 100L92 128V172L20 200L36 180L20 165L36 150L20 135L36 120Z','#c8202f')+p('M380 100L308 128V172L380 200L364 180L380 165L364 150L380 135L364 120Z','#c8202f')+r(100,100,200,100,'#d92b3a',10)+r(100,168,200,32,'#a8142a',8)+r(100,100,24,100,'#f3c64b')+r(276,100,24,100,'#f3c64b')+r(88,126,14,48,'#fbe7a8',5)+r(298,126,14,48,'#fbe7a8',5)+many(5,i=>{let d='';for(let k=0;k<10;k++){const [x,y]=polar(148+i*26,i%2?168:130,k%2?5:12,-1.57+k*.628);d+=(k?'L':'M')+x+' '+y}return p(d+'Z','#fff3c9')})+'</g>'},
+ ginger:{n:'A gingerbread man',s:()=>p('M200 22C244 22 258 66 236 96C262 100 300 88 318 104C334 122 316 146 290 142C268 140 250 144 248 160C248 190 276 226 284 254C286 284 246 288 234 262C224 240 212 222 200 222C188 222 176 240 166 262C154 288 114 284 116 254C124 226 152 190 152 160C150 144 132 140 110 142C84 146 66 122 82 104C100 88 138 100 164 96C142 66 156 22 200 22Z','#c07a3a')+p('M236 96C262 100 300 88 318 104C334 122 316 146 290 142C300 128 270 118 236 112Z','#a5622a')+c(184,56,6,'#fff')+c(216,56,6,'#fff')+l('M180 74Q200 92 220 74','#fff',6)+c(200,122,8,'#d3202f')+c(200,150,8,'#2a8a52')+c(200,178,8,'#d3202f')+l('M92 112l8 10l8 -10l8 10M284 116l8 -8l8 10l8 -10M128 252l8 10l10 -10l8 8M246 256l8 8l8 -12l10 8','#fff',5)},
+ sprout:{n:'A Brussels sprout',s:()=>el(200,270,80,12,'#0002')+r(180,235,40,34,'#dbe6b0',8)+c(200,150,98,'#6fa33a')+p('M200 250C110 240 92 140 130 82C130 150 160 200 200 250Z','#8abb4e')+p('M200 250C290 240 308 140 270 82C270 150 240 200 200 250Z','#5b8d2c')+p('M200 250C150 190 150 100 200 58C250 100 250 190 200 250Z','#a3cf68')+l('M200 246V74M200 200L172 160M200 200L228 160M200 160L176 122M200 160L224 122M190 236Q130 190 122 110M210 236Q270 190 278 110M150 210L122 180M250 210L278 180','#d9ecb0',4)},
+ mincepie:{n:'A mince pie',s:()=>p('M84 150L112 238Q200 268 288 238L316 150Z','#b9bec4')+many(11,i=>l(`M${100+i*20} 172L${120+i*16} 244`,'#8e959d',4))+el(200,146,124,50,'#c98a3e')+many(24,i=>{const [x,y]=[200+118*Math.cos(i*.2618),146+45*Math.sin(i*.2618)];return c(x.toFixed(1),y.toFixed(1),10,i%2?'#dca45a':'#cf9446')})+el(200,142,106,38,'#e8b871')+el(200,142,60,22,'#4a1f16')+(()=>{let d='';for(let k=0;k<10;k++){const a=-1.57+k*.628,R=k%2?32:72;d+=(k?'L':'M')+(200+R*Math.cos(a)).toFixed(1)+' '+(140+R*.42*Math.sin(a)).toFixed(1)}return p(d+'Z','#f0c585','stroke="#c98a3e" stroke-width="3"')})()+many(26,i=>c(110+(i*37)%180,118+(i*23)%46,2.5,'#fff'))},
+ nutcracker:{n:'A nutcracker',s:()=>r(150,8,100,58,'#1f2a44',8)+r(144,56,112,14,'#e9b949',4)+c(200,34,11,'#e9b949')+r(156,70,88,66,'#f4cda5',6)+p('M156 70H170V130H156ZM230 70H244V130H230Z','#f7f3ec')+c(182,90,7,'#1d2340')+c(218,90,7,'#1d2340')+l('M174 78h16M210 78h16','#4b2e1a',4)+p('M200 92L208 106H192Z','#e2a87a')+p('M168 112Q184 100 200 110Q216 100 232 112Q214 118 200 114Q186 118 168 112Z','#4b2e1a')+r(182,118,36,20,'#fff',2)+l('M191 118V138M200 118V138M209 118V138M182 128H218','#2a2a2a',2)+p('M178 138H222L200 168Z','#f7f3ec')+r(142,138,116,84,'#c3202f',8)+p('M178 138H222L200 170Z','#f7f3ec')+l('M160 160H186M214 160H240M160 182H240M160 200H240','#e9b949',6)+r(116,142,26,74,'#c3202f',10)+r(258,142,26,74,'#c3202f',10)+c(129,224,12,'#f4cda5')+c(271,224,12,'#f4cda5')+r(142,216,116,12,'#1d1d22')+r(152,228,40,40,'#f7f3ec')+r(208,228,40,40,'#f7f3ec')+r(144,256,50,32,'#1d1d22',6)+r(206,256,50,32,'#1d1d22',6)},
+ mistletoe:{n:'Mistletoe',s:()=>l('M200 10V70M200 70L130 130M200 70L270 130M200 70V160M130 130L80 170M130 130L140 200M270 130L320 170M270 130L262 200M200 160L170 220M200 160L232 220','#7d9a4a',8)+[[80,170,130],[80,170,70],[140,200,120],[140,200,60],[262,200,120],[262,200,60],[320,170,110],[320,170,50],[170,220,120],[232,220,60],[130,130,200],[270,130,-20]].map(([x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})">${p('M0 0C14 -22 56 -22 72 0C56 20 14 18 0 0Z',i%2?'#8fb052':'#a5c465')}${l('M8 0H60','#7d9a4a',2)}</g>`).join('')+[[130,132],[146,140],[268,132],[254,142],[196,160],[212,164],[204,146],[142,198],[262,198]].map(([x,y])=>c(x,y,11,'#fbf9ee','stroke="#d5d8bd" stroke-width="2"')+c(x+2,y+2,2,'#8a8a6a')).join('')+p('M170 18L200 34L230 18V54L200 38L170 54Z','#c3202f')+c(200,36,9,'#a0142a')},
+ poinsettia:{n:'A poinsettia',s:()=>many(6,i=>`<g transform="translate(200 150) rotate(${i*60+30})">${p('M0 0C30 -46 90 -40 142 0C90 40 30 46 0 0Z','#1d6b3a')}${l('M10 0H126','#0f4d27',4)}</g>`)+many(7,i=>`<g transform="translate(200 150) rotate(${i*51.4})">${p('M0 0C30 -40 80 -38 124 0C80 36 30 40 0 0Z','#c4152c')}${l('M10 0H108M44 0L60 -16M44 0L60 16M72 0L86 -12M72 0L86 12','#8f0c20',3)}</g>`)+many(6,i=>`<g transform="translate(200 150) rotate(${i*60+20})">${p('M0 0C18 -26 50 -24 76 0C50 22 18 26 0 0Z','#e5364a')}${l('M8 0H64','#a8142a',3)}</g>`)+many(8,i=>{const [x,y]=polar(200,150,i?15:0,i*.9);return c(x,y,8,'#d8b52c')+c(x,y,3.5,'#7d8a1e')})},
+ yulelog:{n:'A yule log',s:()=>el(200,240,175,24,'#e6e9ee')+r(80,130,250,100,'#5b321c',48)+p('M250 140L292 80L330 104L300 160Z','#5b321c')+el(312,92,24,16,'#e8c08c','transform="rotate(30 312 92)"')+l('M130 150H280M120 174H300M140 198H270M160 214H290','#7b4a2a',5)+el(88,180,40,50,'#e8c08c')+l('M88 180c6 -8 16 0 10 10c-8 14 -28 6 -26 -12c2 -22 32 -26 42 -4c8 24 -14 44 -34 34','#6b3a1e',8)+p('M130 134C170 118 270 118 316 138C290 146 260 138 240 144C210 150 180 138 160 144C148 146 138 142 130 134Z','#fff')+leaf(196,126,-20,.6)+leaf(190,126,200,.6)+c(188,120,8,'#d3202f')+c(202,118,8,'#e23b45')},
+ cane:{n:'A candy cane',s:()=>`<clipPath id="cc"><path d="M170 285V110A50 50 0 0 1 270 110V130H234V110A14 14 0 0 0 206 110V285Z"/></clipPath><g clip-path="url(#cc)">${r(100,0,220,300,'#fff')}${many(12,i=>l(`M150 ${20+i*34}L290 ${-40+i*34}`,'#d3202f',14))}${r(196,100,10,200,'#0001')}</g>`+p('M150 190L188 206L226 190V232L188 214L150 232Z','#2a8a52')+c(188,210,10,'#17693c')},
+ deer:{n:'A reindeer',s:()=>l('M150 90C120 80 110 50 112 20M118 56L88 40M128 74L96 72M250 90C280 80 290 50 288 20M282 56L312 40M272 74L304 72','#a97c50',11)+p('M140 118L88 104Q96 142 146 142ZM260 118L312 104Q304 142 254 142Z','#8a5a33')+p('M138 120C138 74 262 74 262 120C262 180 246 270 200 274C154 270 138 180 138 120Z','#a56d3f')+el(200,226,46,44,'#d6ab7c')+c(172,146,11,'#26160c')+c(228,146,11,'#26160c')+c(175,142,4,'#fff')+c(231,142,4,'#fff')+el(200,206,22,17,'#3a2214')+l('M184 244Q200 256 216 244','#5b3820',5)},
+ snowman:{n:'A snowman',s:()=>el(200,276,120,14,'#dbe7ee')+c(200,212,68,'#fff','stroke="#cddbe4" stroke-width="3"')+c(200,112,48,'#fff','stroke="#cddbe4" stroke-width="3"')+r(150,64,100,12,'#23232b',4)+r(166,12,68,56,'#23232b',5)+r(166,50,68,14,'#c3202f')+c(182,104,6,'#23232b')+c(218,104,6,'#23232b')+p('M200 112L250 122L200 128Z','#ee7d22')+l('M178 138Q200 150 222 138','#23232b',5)+p('M150 150Q200 178 250 150L254 170Q200 196 148 170Z','#1c6db5')+r(224,166,24,54,'#17588f',4)+c(196,204,7,'#23232b')+c(196,232,7,'#23232b')+l('M134 196L72 156M92 168L82 140M266 196L330 150M308 166L322 136','#6e4a2c',8)},
+ stocking:{n:'A stocking',s:()=>p('M140 60H250V180C250 200 262 206 288 214C326 226 316 278 270 276C200 276 140 262 140 210Z','#c3202f')+p('M140 190Q170 200 180 270Q140 252 140 210Z','#f3c64b')+p('M288 214C326 226 316 278 270 276C254 262 262 226 288 214Z','#f3c64b')+r(126,28,138,52,'#fff',20)+r(126,58,138,22,'#e7edf1',10)+l('M250 28C290 10 290 50 256 44','#a0142a',7)+[[170,110],[214,130],[172,156],[212,176]].map(([x,y])=>c(x,y,9,'#fff')).join('')},
+ bell:{n:'A bell',s:()=>c(200,48,16,'none','stroke="#c08a20" stroke-width="9"')+c(200,250,20,'#a8741a')+p('M200 58C256 62 262 120 268 176C272 206 290 220 304 236H96C110 220 128 206 132 176C138 120 144 62 200 58Z','#efbd3c')+p('M200 58C256 62 262 120 268 176C272 206 290 220 304 236H240C246 160 244 90 200 58Z','#cf9524')+l('M112 218H288','#fbe08e',8)+l('M160 100Q152 130 150 166','#fff2c0',9)},
+ bauble:{n:'A bauble',s:()=>r(182,30,36,30,'#e0ae3c',5)+c(200,22,11,'none','stroke="#e0ae3c" stroke-width="6"')+c(200,160,104,'#1c6db5')+p('M200 264A104 104 0 0 0 290 108Q306 224 200 264Z','#14528b')+p('M98 142Q200 190 302 142L303 178Q200 226 97 178Z','#fff')+many(7,i=>c(116+i*28,166+18*Math.sin(i*.52),7,'#d3202f'))+l('M126 116Q140 84 176 72','#cfe5f7',10)},
+ gift:{n:'A present',s:()=>r(90,120,220,150,'#2a8a52',6)+r(200,120,110,150,'#1d6e3f',6)+r(76,92,248,44,'#35a063',6)+r(180,92,40,178,'#f3c64b')+p('M200 92C150 90 120 70 136 42C156 20 190 50 200 92C210 50 244 20 264 42C280 70 250 90 200 92Z','#f3c64b')+p('M200 88C176 80 150 66 156 52C168 44 186 60 200 88C214 60 232 44 244 52C250 66 224 80 200 88Z','#c8961f')+c(200,92,13,'#e0ae3c')},
+ tree:{n:'A Christmas tree',s:()=>r(182,238,36,36,'#6e4a2c')+p('M200 128L300 244H100Z','#17693c')+p('M200 78L282 178H118Z','#1f7f48')+p('M200 32L262 116H138Z','#2a9457')+l('M150 108Q200 126 246 96M132 170Q200 190 266 156M118 232Q200 250 284 222','#f3c64b',5)+[[180,88,'#d3202f'],[224,140,'#1c6db5'],[164,150,'#f3c64b'],[150,212,'#d3202f'],[204,206,'#f59ab5'],[254,204,'#d3202f']].map(a=>c(a[0],a[1],9,a[2])).join('')+(()=>{let d='';for(let k=0;k<10;k++){const [x,y]=polar(200,30,k%2?9:23,-1.57+k*.628);d+=(k?'L':'M')+x+' '+y}return p(d+'Z','#ffd84d')})()},
+ sleigh:{n:"Santa's sleigh",s:()=>l('M60 250H310C350 250 356 212 330 206M120 214V250M250 214V250','#c08a20',10)+p('M70 90C60 150 80 214 130 216H260C310 214 330 160 336 110C300 104 290 140 262 150C220 160 150 160 140 120C134 96 104 76 70 90Z','#c3202f')+p('M130 216H260C310 214 330 160 336 110C316 160 280 186 100 186Q110 214 130 216Z','#96122a')+l('M70 90C104 76 134 96 140 120C150 160 220 160 262 150C290 140 300 104 336 110','#f3c64b',8)+c(220,186,11,'#f3c64b')+c(180,186,11,'#f3c64b')},
+ penguin:{n:'A penguin',s:()=>p('M160 268L124 284H182ZM240 268L276 284H218Z','#ee9a22')+el(200,172,82,106,'#23283a')+p('M124 140Q78 190 98 224Q124 206 132 176ZM276 140Q322 190 302 224Q276 206 268 176Z','#23283a')+el(200,196,56,78,'#fff')+c(176,112,22,'#fff')+c(224,112,22,'#fff')+c(180,112,8,'#111')+c(220,112,8,'#111')+p('M184 128H216L200 150Z','#ee9a22')+p('M130 92Q200 -20 270 92Q200 66 130 92Z','#c3202f')+r(124,78,152,22,'#fff',11)+c(200,30,15,'#fff')},
+ holly:{n:'Holly',s:()=>leaf(204,160,-30,1.5)+leaf(196,160,210,1.5,'#23894e')+leaf(200,170,82,1.2,'#176438')+c(180,160,20,'#d3202f')+c(218,158,20,'#e23b45')+c(200,188,20,'#c0142a')+c(174,153,5,'#fff')+c(212,151,5,'#fff')+c(194,181,5,'#fff')},
+ candle:{n:'A candle',s:()=>el(200,264,96,18,'#c08a20')+el(200,256,82,14,'#e6b444')+r(168,110,64,146,'#fbf3e0',6)+r(204,110,28,146,'#eadfc3',6)+p('M168 114Q180 160 186 118Q196 146 206 116Q218 170 232 114Z','#fff')+l('M200 110V90','#333',5)+p('M200 24C230 60 226 96 200 98C174 96 170 60 200 24Z','#f6a21e')+p('M200 54C214 74 212 94 200 94C188 94 186 74 200 54Z','#fff0a8')+leaf(230,250,-8,.7)+leaf(170,250,188,.7)},
+ finland:{n:'Finland',flag:1,s:()=>r(20,40,360,220,'#fff',0,'stroke="#ccd5da" stroke-width="2"')+r(120,41,60,218,'#003580')+r(21,120,358,60,'#003580')},
+ iceland:{n:'Iceland',flag:1,s:()=>r(35,30,330,240,'#02529c')+r(35+92,30,54,240,'#fff')+r(35,123,330,54,'#fff')+r(35+105,30,28,240,'#dc1e35')+r(35,136,330,28,'#dc1e35')},
+ norway:{n:'Norway',flag:1,s:()=>r(35,30,330,240,'#ba0c2f')+r(125,30,60,240,'#fff')+r(35,120,330,60,'#fff')+r(140,30,30,240,'#00205b')+r(35,135,330,30,'#00205b')},
+ poland:{n:'Poland',flag:1,s:()=>r(20,40,360,110,'#fff',0,'stroke="#ccd5da" stroke-width="2"')+r(20,150,360,111,'#dc143c')},
+ germany:{n:'Germany',flag:1,s:()=>r(20,42,360,72,'#111')+r(20,114,360,72,'#dd0000')+r(20,186,360,72,'#ffce00')},
+ ukraine:{n:'Ukraine',flag:1,s:()=>r(20,40,360,110,'#0057b7')+r(20,150,360,110,'#ffd700')},
+ polar:{n:'A steam train on a snowy night',s:()=>r(0,0,400,300,'#16264a')+c(338,48,26,'#f6edc4')+many(26,i=>c((i*61)%400,(i*37)%200,1.8+i%2,'#fff','opacity=".8"'))+el(200,304,280,58,'#e9f0f5')+p('M96 176L0 132V222Z','#ffe9a0','opacity=".28"')+c(146,78,16,'#cfd6e0')+c(170,54,21,'#dfe5ec')+c(206,36,26,'#eef1f5')+r(132,100,28,56,'#23232b',3)+r(124,92,44,14,'#3a3a46',4)+el(206,150,22,16,'#3a3a46')+r(106,150,176,72,'#2b2b35',14)+r(250,104,86,118,'#34343f',6)+r(266,120,52,38,'#ffd96a',4)+r(244,96,98,12,'#b3202f',4)+c(110,178,17,'#ffe9a0')+c(110,178,9,'#fff')+p('M108 222L64 262H132V222Z','#b3202f')+l('M84 262L112 226M100 262L122 232','#7d1220',4)+[152,214,290].map(x=>c(x,238,26,'#b3202f')+c(x,238,15,'#2b2b35')+c(x,238,5,'#e9b949')).join('')+l('M152 238H290','#e9b949',6)+l('M0 266H400','#5a4a3c',6)+`<g transform="rotate(-12 336 222)">${r(296,200,84,44,'#e9b949',5)}${r(304,208,68,28,'none',3,'stroke="#b98422" stroke-width="2"')}${c(338,222,8,'#b98422')}</g>`},
+ homealone:{n:'Paint cans and toy cars on the stairs',s:()=>r(0,0,400,300,'#efe3cf')+r(0,0,400,36,'#d9c8ac')+p('M0 300V236H80V196H160V156H240V116H320V76H400V300Z','#a4703f')+[[0,236],[80,196],[160,156],[240,116],[320,76]].map(([x,y])=>r(x,y,80,10,'#c48a52')).join('')+l('M290 0L250 96','#b08d57',4)+`<g transform="rotate(20 250 130)">${l('M224 108Q250 76 276 108','#8e959d',4)}${r(222,104,56,64,'#c9ced6',5)}${r(222,122,56,26,'#d3202f')}${el(250,104,28,7,'#e6e9ee')}${p('M226 104q6 22 10 0q4 16 9 0z','#2a8a52')}</g>`+l('M120 0L96 60','#b08d57',4)+`<g transform="rotate(14 92 92)">${l('M70 74Q92 48 114 74','#8e959d',4)}${r(68,70,48,54,'#c9ced6',5)}${r(68,86,48,22,'#1c6db5')}${el(92,70,24,6,'#e6e9ee')}</g>`+[[176,136,'#1c6db5'],[262,96,'#d3202f'],[20,216,'#f3c64b'],[336,56,'#2a8a52']].map(([x,y,f])=>r(x,y,40,12,f,5)+r(x+8,y-8,20,10,f,4)+c(x+9,y+13,5,'#23232b')+c(x+31,y+13,5,'#23232b')).join('')+many(5,i=>c(100+i*12,190,4,['#d3202f','#1c6db5','#2a8a52'][i%3]))},
+ elf:{n:'Spaghetti with syrup and sweets',s:()=>r(0,0,400,300,'#f4e9d8')+r(0,214,400,86,'#8a5a33')+r(0,214,400,8,'#a56d3f')+p('M24 128L66 22L108 128Z','#2a8a52')+r(16,118,100,20,'#f3c64b',9)+l('M66 22Q96 6 104 30','#d3202f',7)+c(66,22,8,'#f3c64b')+el(190,238,150,36,'#fff')+el(190,234,116,24,'#eceae4')+el(190,208,92,38,'#efc95f')+many(9,i=>l(`M${108+i*16} ${218-(i%3)*8}q${14+i%2*6} ${-30+i%3*6} 34 ${-6+i%2*8}`,'#d9aa3c',4))+l('M130 196q30 -26 60 0t60 -6','#7a3d12',7)+l('M150 216q24 -14 50 2t46 -8','#7a3d12',6)+[[150,190,'#d3202f'],[186,178,'#2a8a52'],[222,192,'#f59ab5'],[204,212,'#6b3a1e'],[168,208,'#1c6db5'],[244,206,'#d3202f']].map(([x,y,f])=>c(x,y,8,f)).join('')+[[128,204],[236,176],[194,192]].map(([x,y])=>r(x,y,16,12,'#fff',4)).join('')+r(322,58,24,40,'#a85d1c',4)+r(316,44,36,18,'#d3202f',5)+r(300,92,68,128,'#a85d1c',14)+r(308,128,52,56,'#f6edc4',5)+p('M334 138l5 10 11-2-6 9 8 8-11 1-2 11-5-9-5 9-2-11-11-1 8-8-6-9 11 2z','#d3202f')},
+ grinch:{n:'An overloaded sleigh on a mountain top',s:()=>r(0,0,400,300,'#27375f')+c(70,56,30,'#f6edc4')+many(18,i=>c((i*83)%400,(i*29)%150,1.6,'#fff'))+p('M30 300L214 100L400 300Z','#e4ecf2')+p('M214 100L400 300H262Z','#c3d0db')+p('M196 96C150 72 160 12 214 18C272 12 280 74 236 98Z','#7b4a2a')+p('M214 18C272 12 280 74 236 98C250 62 240 32 214 18Z','#5f3619')+r(176,30,22,20,'#d3202f',2)+r(240,40,20,18,'#f3c64b',2)+r(204,8,18,16,'#2a8a52',2)+p('M166 94H264C264 110 252 118 234 118H186C172 118 164 108 166 94Z','#b3202f')+l('M170 128H252Q264 128 264 118M190 118V128M236 118V128','#e9b949',5)+l('M168 112L140 140','#8a5a33',3)+el(118,160,24,13,'#b98a5a')+c(98,146,12,'#b98a5a')+p('M90 140l-8 12 10-2z','#7b4a2a')+c(95,144,2,'#111')+c(86,150,2.5,'#111')+l('M106 170v12M126 170v12M140 158q10 -6 8 -14','#b98a5a',5)+l('M100 136V108M100 120L88 110M100 114L110 104','#6e4a2c',4)+l('M94 136Q100 140 106 136','#d3202f',3)+[[70,268],[100,278],[134,270]].map(([x,y])=>r(x,y,18,14,'#3a2a33')+p(`M${x-3} ${y}l12 -10 12 10z`,'#5a2d3a')+r(x+6,y+4,6,6,'#ffd96a')).join('')},
+ nightmare:{n:'A curly hill, a big moon and pumpkins',s:()=>r(0,0,400,300,'#1b1530')+c(214,128,112,'#f3d04e')+c(180,100,14,'#e2bd3a')+c(250,170,20,'#e2bd3a')+p('M0 300V250Q110 246 176 214Q236 184 246 132Q252 88 222 84Q194 84 194 110Q196 130 216 128Q204 116 212 106Q226 100 232 122Q236 160 204 196Q270 240 400 246V300Z','#0c0a14')+[[60,262,26],[330,264,30],[120,276,18]].map(([x,y,s])=>el(x,y,s,s*.8,'#e8791c')+el(x,y,s*.5,s*.8,'#f08f2e')+r(x-3,y-s*.8-8,6,10,'#3d6b2a',2)+p(`M${x-s*.5} ${y-4}l${s*.3} ${-s*.3}v${s*.3}zM${x+s*.5} ${y-4}l${-s*.3} ${-s*.3}v${s*.3}z`,'#1b1530')+l(`M${x-s*.5} ${y+s*.25}q${s*.5} ${s*.4} ${s} 0`,'#1b1530',3)).join('')+p('M306 242L336 196L354 242Z','#c3202f')+r(300,236,60,11,'#fff',5)+c(336,196,7,'#fff')+l('M20 250V226M12 234H28M380 246V222M372 230H388','#0c0a14',5)},
+ carol:{n:'A candle, a nightcap and heavy chains',s:()=>r(0,0,400,300,'#2a2233')+r(0,236,400,64,'#3d2b22')+c(206,150,96,'#9fd8e8','opacity=".12"')+r(34,36,76,206,'#5b3a22',6)+r(44,128,56,104,'#3d2616',4)+c(72,84,30,'#f6edc4')+l('M72 84V62M72 84L84 68','#23232b',4)+c(72,84,3,'#23232b')+l('M72 132V190','#e9b949',3)+c(72,196,10,'#e9b949')+el(176,234,40,9,'#c08a20')+r(160,150,32,84,'#fbf3e0',5)+l('M176 150V136','#333',4)+p('M176 96C194 118 190 136 176 138C162 136 158 118 176 96Z','#f6a21e')+p('M246 122C250 40 330 30 356 96Q352 116 340 110Z','#f7f3ec')+many(4,i=>l(`M${262+i*20} ${72-i*3}L${266+i*19} ${116-i*2}`,'#c3202f',6))+r(238,106,108,20,'#e9e3d6',10)+c(358,100,11,'#c3202f')+many(9,i=>el(128+i*28,262+(i%2)*4,16,10,'none','stroke="#9aa3ad" stroke-width="6"'))+r(330,228,56,40,'#6b7480',4)+r(350,244,16,12,'#23232b',2)+r(92,252,30,26,'#8a929c',4)+l('M98 252V244a9 9 0 0 1 18 0v8','#8a929c',5)},
+ rudolph:{n:'A reindeer with a shiny red nose',s:()=>ART.deer.s()+c(200,206,40,'#ff4d4d','opacity=".3"')+c(200,206,24,'#f01e1e')+c(192,198,7,'#ffb3b3')},
+ frosty:{n:'A snowman with a magic hat and a pipe',s:()=>el(200,278,124,14,'#dbe7ee')+c(200,214,66,'#fff','stroke="#cddbe4" stroke-width="3"')+c(200,116,48,'#fff','stroke="#cddbe4" stroke-width="3"')+r(146,66,108,12,'#23232b',4)+r(164,10,72,60,'#23232b',5)+r(164,52,72,14,'#8a4b9a')+[[150,22],[254,34],[136,50]].map(([x,y])=>p(`M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3z`,'#f3c64b')).join('')+c(182,106,6,'#23232b')+c(218,106,6,'#23232b')+c(200,122,7,'#23232b')+l('M180 138Q200 152 222 138','#23232b',4)+l('M220 142H252','#8a5a33',6)+r(246,126,18,20,'#c99a4b',4)+c(200,200,7,'#23232b')+c(200,228,7,'#23232b')+l('M136 200L70 150','#6e4a2c',8)+l('M70 170V60','#8a5a33',6)+p('M52 60h36l8 -44h-52z','#d8b25a')+l('M264 200L326 160M306 172l14 -22','#6e4a2c',8)},
+ icepalace:{n:'An ice palace on a mountain',s:()=>r(0,0,400,300,'#a9d8ee')+p('M0 300L150 150L250 210L330 130L400 190V300Z','#eaf5fb')+p('M150 150L250 210L190 300H0Z','#fff')+[[128,130,30,110],[280,126,30,114],[160,90,40,150],[244,80,40,160],[200,40,60,200]].map(([x,t,w,h],i)=>p(`M${x} ${t}L${x+w/2} ${t+h*.28}V${t+h}H${x-w/2}V${t+h*.28}Z`,i<4?'#6fbfe0':'#8fd3ee')+p(`M${x} ${t}L${x+w/2} ${t+h*.28}V${t+h}H${x}Z`,i<4?'#4fa3c8':'#6fbfe0')).join('')+p('M186 240v-12a14 20 0 0 1 28 0v12z','#2d6f92')+p('M170 240H230L262 300H138Z','#d6eef8')+many(5,i=>l(`M${166-i*6} ${250+i*11}H${234+i*6}`,'#a9d8ee',3))+`<g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none">${many(3,i=>`<path d="M60 22V70M60 22l-8 8M60 22l8 8M60 70l-8 -8M60 70l8 -8" transform="rotate(${i*60} 60 46)"/>`)}</g>`+many(8,i=>c(300+(i*37)%90,30+(i*23)%80,2.5,'#fff'))},
+};
+/* scenes for the memory and counting questions: [art, x, y, scale] on the same board */
+const SCENES={
+ shelf:[['stocking',-6,4,.34],['bell',128,4,.34],['bauble',262,4,.34],['robin',-6,102,.34],['candle',128,102,.34],['gift',262,102,.34],['snowman',-6,200,.34],['cane',128,200,.34],['pudding',262,200,.34]],
+ attic:[['nutcracker',-6,4,.34],['tree',128,4,.34],['sleigh',262,4,.34],['penguin',-6,102,.34],['ginger',128,102,.34],['cracker',262,102,.34],['deer',-6,200,.34],['holly',128,200,.34],['mincepie',262,200,.34]],
+ party:[['penguin',-8,14,.36],['snowman',128,14,.36],['deer',264,14,.36],['gift',-8,160,.36],['cracker',128,160,.36],['pudding',264,160,.36]],
+ birds:[[0,0],[1,0],[2,1],[3,0],[4,2],[0,3],[1,0],[2,0],[3,1],[4,0],[0,0],[1,2],[2,0],[3,0],[4,3],[0,1],[1,0],[2,2],[3,0],[4,0]].map(([x,k],i)=>[['robin','bauble','pudding','holly'][k],x*78+(i*13)%9,(i/5|0)*73+(i*7)%8,.2]),
+ gifts:[0,1,0,2,0,3,0,0,1,0,2,0,0,3,0,1,0,2,0,0].map((k,i)=>[['gift','stocking','bell','cane'][k],(i%5)*78+(i*11)%10,(i/5|0)*73+(i*5)%8,.2])
+};
+const art=id=>SCENES[id]?SCENES[id].map(([a,x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${ART[a].s()}</g>`).join(''):ART[id]?ART[id].s():'';
+
+const T=(n,bpm,s)=>({n,bpm,s});
+const TUNES={
+ jingle:T('Jingle Bells',190,'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 E5 D5 D5 E5 D5:2 G5:2'),
+ silent:T('Silent Night',120,'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3'),
+ deck:T('Deck the Halls',170,'G5:1.5 F5:.5 E5 D5 C5 D5 E5 C5 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5 B4 C5:2 G5:1.5 F5:.5 E5 D5 C5 D5 E5 C5 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5 B4 C5:2'),
+ wish:T('We Wish You a Merry Christmas',165,'C5 F5 F5:.5 G5:.5 F5:.5 E5:.5 D5 D5 D5 G5 G5:.5 A5:.5 G5:.5 F5:.5 E5 C5 C5 A5 A5:.5 Bb5:.5 A5:.5 G5:.5 F5 D5 C5:.5 C5:.5 D5 G5 E5 F5:2'),
+ joy:T('Joy to the World',105,'C6 B5:.75 A5:.25 G5:1.5 F5:.5 E5 D5 C5:1.5 G5:.5 A5:1.5 A5:.5 B5:1.5 B5:.5 C6:2'),
+ tree:T('O Christmas Tree',105,'C5:.5 F5:.75 F5:.25 F5:1.5 G5:.5 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5 E5 G5 F5:1.5 C5:.5 F5:.75 F5:.25 F5:1.5 G5:.5 A5:.75 A5:.25 A5:1.5 A5:.5 G5:.5 A5:.5 Bb5 E5 G5 F5:1.5'),
+ noel:T('The First Noel',120,'E5:.5 D5:.5 C5:1.5 D5:.5 E5:.5 F5:.5 G5:2 A5:.5 B5:.5 C6 B5 A5 G5:2 A5:.5 B5:.5 C6 B5 A5 G5 A5 B5 C6 G5 F5 E5:2'),
+ godrest:T('God Rest Ye Merry, Gentlemen',165,'E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3'),
+ wences:T('Good King Wenceslas',165,'F5 F5 F5 G5 F5 F5 C5:2 D5 C5 D5 E5 F5:2 F5:2 C6 Bb5 A5 G5 A5 G5 F5:2 D5 C5 D5 E5 F5:2 F5:2'),
+ faithful:T('O Come, All Ye Faithful',125,'G4 G4:2 D4 G4 A4:2 D4:2 B4 A4 B4 C5 B4:2 A4 G4 G4:2 F#4 E4 F#4 G4 A4 B4 F#4:2 E4:1.5 D4:.5 D4:3'),
+ hark:T('Hark! The Herald Angels Sing',135,'D4 G4 G4:1.5 F#4:.5 G4 B4 B4 A4 D5 D5 D5:1.5 C5:.5 B4 A4 B4:2'),
+ kings:T('We Three Kings',165,'B4:2 A4 G4:2 E4 F#4 G4 F#4 E4:3 B4:2 A4 G4:2 E4 F#4 G4 F#4 E4:3 G4:2 G4 A4:2 A4 B4:2 B4 D5 C5 B4 A4 B4 A4 G4:2 F#4 E4:3'),
+ twelve:T('The Twelve Days of Christmas',125,'C5:.5 C5:.5 C5 F5:.5 F5:.5 F5 E5 F5:.5 G5:.5 A5:.5 Bb5:.5 G5:.5 A5:2'),
+ sleeves:T('What Child Is This? (the tune is Greensleeves)',145,'A4 C5:2 D5 E5:1.5 F5:.5 E5 D5:2 B4 G4:1.5 A4:.5 B4 C5:2 A4 A4:1.5 G#4:.5 A4 B4:2 G#4 E4:2'),
+ carolbells:T('Carol of the Bells',185,Array(6).fill('Bb5 A5:.5 Bb5:.5 G5').join(' ')),
+ sugar:T('Dance of the Sugar Plum Fairy, by Tchaikovsky',62,'G6:.25 E6:.25 G6:.5 F#6:.5 D#6:.5 E6:.5 D6:.25 D6:.25 D6:.5 C#6:.25 C#6:.25 C#6:.5 C6:.25 C6:.25 C6:.5 B5:.25 E6:.25 C6:.25 E6:.25 B5:1'),
+ bleak:T('In the Bleak Midwinter',100,'A4:1.5 Bb4:.5 C5 A4 G4:2 F4:2 G4:1.5 A4:.5 G4 D4 G4:4 A4:1.5 Bb4:.5 C5 A4 G4:2 F4:2 G4 A4 G4:1.5 F4:.5 F4:3'),
+ auld:T('Auld Lang Syne',115,'C4 F4:1.5 E4:.5 F4 A4 G4:1.5 F4:.5 G4 A4 F4:1.5 F4:.5 A4 C5 D5:3 D5 C5:1.5 A4:.5 A4 F4 G4:1.5 F4:.5 G4 A4 F4:1.5 D4:.5 D4 C4 F4:3')
+};
+const WAYS={normal:'Played normally',back:'Played backwards',fast:'Double speed',slow:'Very slow and deep',start:'First five notes only'};
+const STEP={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2};
+function notes(id,way){
+  const t=TUNES[id];if(!t)return[];
+  let a=t.s.split(' ').map(s=>{const m=/^([A-G])([#b]?)(\d)(?::([\d.]+))?$/.exec(s);return{h:STEP[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+(m[3]-4)*12,b:+(m[4]||1)}});
+  let sp=60/t.bpm;
+  if(way==='back')a.reverse();
+  if(way==='fast')sp/=2.1;
+  if(way==='slow'){sp*=1.9;a=a.slice(0,14).map(n=>({...n,h:n.h-17}))}
+  if(way==='start')a=a.slice(0,5);
+  let at=0;return a.map(n=>{const o={f:440*2**(n.h/12),at,d:n.b*sp};at+=o.d;return o});
+}
+let ctx,bus,tm;
+function stop(){clearTimeout(tm);if(bus){const b=bus;bus=null;try{b.gain.cancelScheduledValues(0);b.gain.setTargetAtTime(0,ctx.currentTime,.03);setTimeout(()=>b.disconnect(),300)}catch(e){}}}
+/* a music-box voice: a sine with two quieter partials, each fading out */
+function ring(f,at,d,v,out=bus){
+  for(const [m,g,k] of [[1,1,1],[2,.32,.6],[4.02,.12,.25]]){
+    const o=ctx.createOscillator(),a=ctx.createGain(),len=Math.max(.5,d*1.5)*k+.15;
+    o.type=m===1?'triangle':'sine';o.frequency.value=f*m;
+    a.gain.setValueAtTime(0,at);a.gain.linearRampToValueAtTime(v*g,at+.012);a.gain.exponentialRampToValueAtTime(.0008,at+len);
+    o.connect(a).connect(out);o.start(at);o.stop(at+len+.05);
+  }
+}
+async function open(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('noaudio');
+  ctx=ctx||new AC();
+  if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,1200))]);
+  if(ctx.state!=='running')throw Error('blocked');
+  stop();bus=ctx.createGain();bus.gain.value=.75;bus.connect(ctx.destination);
+}
+async function play(id,way='normal',done){
+  await open();const n=notes(id,way),t0=ctx.currentTime+.08;
+  n.forEach(x=>ring(x.f,t0+x.at,x.d,.42));
+  const len=n.length?n.at(-1).at+n.at(-1).d:0;
+  tm=setTimeout(()=>done?.(),len*1000+350);return len;
+}
+async function sting(ok){try{await open();const t=ctx.currentTime+.03;(ok?[523,659,784,1047]:[311,233]).forEach((f,i)=>ring(f,t+i*(ok?.09:.2),.3,.3))}catch(e){}}
+/* the crack of a cracker: a short burst of noise that dies away */
+async function snap(){try{await open();const n=ctx.sampleRate*.22|0,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ctx.createBufferSource();s.buffer=b;s.connect(bus);s.start()}catch(e){}}
+/* quiet background music: old carols on the music-box voice, slowed down, with a soft echo */
+const BG=['silent','noel','tree','bleak','faithful','wences','sleeves','kings','hark','joy'];
+let bg=null,bgWant=false,bgLow=false,bgT=0,bgI=Math.random()*BG.length|0;
+function bgTune(){
+  clearTimeout(bgT);bgT=0;if(!bgWant)return;
+  if(!bg||ctx.state!=='running'||bgLow){bgT=setTimeout(bgTune,1500);return}
+  const n=notes(BG[bgI++%BG.length],'normal'),k=1.3,t0=ctx.currentTime+.4;
+  n.forEach(x=>{ring(x.f,t0+x.at*k,x.d*k,.3,bg);ring(x.f/2,t0+x.at*k,x.d*k,.13,bg)});
+  bgT=setTimeout(bgTune,((n.at(-1).at+n.at(-1).d)*k+3)*1000);
+}
+/* on: play it; low: fall silent for now, such as while someone hums */
+function music(on,low){
+  bgWant=!!on;bgLow=!!low;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!ctx&&!bgWant)return;
+  try{
+    ctx=ctx||new AC();
+    if(bgWant&&ctx.state!=='running')ctx.resume().catch(()=>{});
+    if(!bgWant){clearTimeout(bgT);bgT=0;if(bg){const o=bg;bg=null;o.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>o.disconnect(),900)}return}
+    if(!bg){bg=ctx.createGain();bg.gain.value=0;const d=ctx.createDelay(1),fb=ctx.createGain();d.delayTime.value=.38;fb.gain.value=.26;bg.connect(ctx.destination);bg.connect(d);d.connect(fb);fb.connect(d);fb.connect(ctx.destination)}
+    bg.gain.setTargetAtTime(bgLow?0:.2,ctx.currentTime,.3);
+    if(!bgT)bgTune();
+  }catch(e){}
+}
+window.MEDIA={ART,SCENES,TUNES,WAYS,art,notes,play,stop,sting,snap,music};
+}
+</script>
+<script>/* Party games for the quiz page: charades, a drawing game and three-player chess. */
+{
+/* ---------- three-player chess rules ----------
+   The board is a hexagon of six 4 x 4 blocks, q = 0 to 5, one at each corner. Inside a block a square is (i, j), 0 to 3,
+   counted from the corner; (3, 3) touches the centre. Player p sits along the side shared by blocks 2p and 2p+1. */
+const id=(q,i,j)=>q*16+i*4+j,cell=n=>[n>>4,n>>2&3,n&3];
+const pI=0,mI=1,pJ=2,mJ=3;                        /* directions: +i, -i, +j, -j */
+const UP=[mJ,pJ,pI,mI],DOWN=[pJ,mJ,mI,pI];        /* how directions turn when crossing into block q+1, or q-1 */
+/* one step; returns [square, turn], where turn re-aims any direction for the new block, or null at the edge */
+function step(n,d){
+  const [q,i,j]=cell(n);
+  if(d===pI)return i<3?[id(q,i+1,j),null]:[id((q+1)%6,j,3),UP];
+  if(d===pJ)return j<3?[id(q,i,j+1),null]:[id((q+5)%6,3,i),DOWN];
+  if(d===mI)return i>0?[id(q,i-1,j),null]:null;
+  return j>0?[id(q,i,j-1),null]:null;
+}
+const aim=(t,d)=>t?t[d]:d;
+/* a diagonal step is one step each way; only at the centre do the two orders lead to different squares */
+function diag(n,a,b){
+  const out=[];
+  for(const [x,y,flip] of [[a,b,0],[b,a,1]]){
+    const s=step(n,x);if(!s)continue;const y1=aim(s[1],y),x1=aim(s[1],x),r=step(s[0],y1);if(!r)continue;
+    const x2=aim(r[1],x1),y2=aim(r[1],y1),o=flip?[r[0],y2,x2]:[r[0],x2,y2];
+    if(!out.some(k=>k[0]===o[0]))out.push(o);
+  }
+  return out;
+}
+const DIAG=[[pI,pJ],[pI,mJ],[mI,pJ],[mI,mJ]];
+const home=n=>n>>5;                               /* whose side of the board a square is on */
+const rank=n=>{const [q,i,j]=cell(n);return q%2?i:j},file=n=>{const [q,i,j]=cell(n);return q%2?7-j:i};
+const at=(p,f,r)=>f<4?id(2*p,f,r):id(2*p+1,r,7-f);
+/* lines a sliding piece can travel, worked out once for each square */
+const ROOK=[],BISH=[],KNIGHT=[],KING=[];
+for(let n=0;n<96;n++){
+  ROOK[n]=[pI,mI,pJ,mJ].map(d=>{const l=[];let c=n,s;while((s=step(c,d))&&s[0]!==n&&l.length<12){l.push(s[0]);d=aim(s[1],d);c=s[0]}return l}).filter(l=>l.length);
+  BISH[n]=[];
+  const run=(c,a,b,l)=>{const s=diag(c,a,b).filter(o=>o[0]!==n&&!l.includes(o[0]));if(!s.length||l.length>12){if(l.length)BISH[n].push(l);return}for(const o of s)run(o[0],o[1],o[2],[...l,o[0]])};
+  for(const [a,b] of DIAG)run(n,a,b,[]);
+  const k=new Set(),go=(c,ds)=>{if(!ds.length){k.add(c);return}const s=step(c,ds[0]);if(s)go(s[0],ds.slice(1).map(d=>aim(s[1],d)))};
+  for(const a of [pI,mI])for(const b of [pJ,mJ])for(const w of [[a,a,b],[a,b,a],[b,a,a],[b,b,a],[b,a,b],[a,b,b]])go(n,w);
+  k.delete(n);KNIGHT[n]=[...k];
+  KING[n]=[...new Set([...ROOK[n].map(l=>l[0]),...BISH[n].map(l=>l[0])])];
+}
+const forward=(p,n)=>{const odd=(n>>4)%2;return home(n)===p?(odd?pI:pJ):(odd?mI:mJ)};
+function pawnHits(p,n){const f=forward(p,n),side=f===pI||f===mI?[pJ,mJ]:[pI,mI];return [...new Set(side.flatMap(s=>diag(n,f,s).map(o=>o[0])))]}
+/* a piece is [player, kind, moved]; kinds are p n b r q k */
+function setup(){
+  const b=Array(96).fill(null);
+  for(let p=0;p<3;p++)[...'rnbqkbnr'].forEach((k,f)=>{b[at(p,f,0)]=[p,k,0];b[at(p,f,1)]=[p,'p',0]});
+  return{b,t:0,out:[],last:null,note:'',over:null,taken:[]};
+}
+const slide=(b,ls)=>ls.flatMap(l=>{const o=[];for(const c of l){o.push(c);if(b[c])break}return o});
+function reach(b,n){
+  const [p,k]=b[n];
+  return k==='p'?pawnHits(p,n):k==='n'?KNIGHT[n]:k==='k'?KING[n]:[...(k!=='b'?slide(b,ROOK[n]):[]),...(k!=='r'?slide(b,BISH[n]):[])];
+}
+const attacked=(g,b,n,p)=>b.some((x,i)=>x&&x[0]!==p&&!g.out.includes(x[0])&&reach(b,i).includes(n));
+const kingOf=(b,p)=>b.findIndex(x=>x&&x[0]===p&&x[1]==='k');
+const inCheck=(g,p=g.t,b=g.b)=>attacked(g,b,kingOf(b,p),p);
+function after(b,m){
+  const c=b.slice(),[p,k]=c[m.a];c[m.z]=[p,m.up?'q':k,1];c[m.a]=null;
+  if(m.rook){c[m.rook[1]]=[p,'r',1];c[m.rook[0]]=null}
+  return c;
+}
+function moves(g,n){
+  const b=g.b,x=b[n];if(!x||x[0]!==g.t||g.over)return[];
+  const [p,k,moved]=x,o=[],free=c=>!b[c],foe=c=>b[c]&&b[c][0]!==p&&!(b[c][1]==='k'&&!g.out.includes(b[c][0]));
+  if(k==='p'){
+    const s=step(n,forward(p,n));
+    if(s&&free(s[0])){o.push({a:n,z:s[0]});if(!moved&&rank(n)===1&&home(n)===p){const s2=step(s[0],forward(p,s[0]));if(s2&&free(s2[0]))o.push({a:n,z:s2[0]})}}
+    for(const c of pawnHits(p,n))if(foe(c))o.push({a:n,z:c});
+    for(const m of o)if(home(m.z)!==p&&rank(m.z)===0)m.up=1;
+  }else{
+    for(const c of new Set(reach(b,n)))if(free(c)||foe(c))o.push({a:n,z:c});
+    if(k==='k'&&!moved&&n===at(p,4,0)&&!attacked(g,b,n,p))for(const [rf,kf,df] of [[7,6,5],[0,2,3]]){
+      const r=at(p,rf,0),between=rf===7?[5,6]:[1,2,3];
+      if(b[r]&&b[r][0]===p&&b[r][1]==='r'&&!b[r][2]&&between.every(f=>free(at(p,f,0)))&&!attacked(g,b,at(p,df,0),p))o.push({a:n,z:at(p,kf,0),rook:[r,at(p,df,0)]});
+    }
+  }
+  return o.filter(m=>!attacked(g,after(b,m),k==='k'?m.z:kingOf(b,p),p));
+}
+const any=g=>g.b.some((x,n)=>x&&x[0]===g.t&&moves(g,n).length);
+const NAMES=['White','Red','Black'];
+const left=g=>[0,1,2].filter(p=>!g.out.includes(p));
+/* move play on to the next player clockwise, dealing with checkmate, no moves and the end of the game */
+function pass(g,who){
+  g.note='';const nm=p=>who?.[p]||NAMES[p];
+  for(let i=0;i<9;i++){
+    const on=left(g);if(on.length===1){g.over={win:on[0]};return g}
+    if(g.b.every(x=>!x||x[1]==='k'||g.out.includes(x[0]))){g.over={why:'Only kings are left'};return g}
+    do g.t=(g.t+2)%3;while(g.out.includes(g.t));
+    if(any(g)){if(inCheck(g))g.note+=nm(g.t)+' is in check. ';return g}
+    if(inCheck(g)){g.out.push(g.t);g.note+='Checkmate! '+nm(g.t)+' is out. '}
+    else if(on.length===2){g.over={why:nm(g.t)+' has no legal move'};return g}
+    else g.note+=nm(g.t)+' has no legal move and misses a turn. ';
+  }
+  g.over={why:'Nobody can move'};return g;
+}
+function play(g,m,who){
+  const c=structuredClone(g),t=c.b[m.z];if(t)c.taken.push([c.t,t[0],t[1]]);
+  c.b=after(c.b,m);c.last=[m.a,m.z];return pass(c,who);
+}
+const RULES={id,cell,step,home,rank,file,at,ROOK,BISH,KNIGHT,KING,setup,moves,play,inCheck,left,kingOf,pass};
+if(typeof module!=='undefined')module.exports=RULES;
+
+/* ---------- words ---------- */
+const W=s=>s.split('|');
+const WORDS={
+ act:{
+  k:W('Brushing your teeth|A monkey|Riding a horse|Building a sandcastle|A robot|Eating spaghetti|A penguin|Flying a kite|A pirate|Swimming|A superhero|Baking a cake|A crocodile|Playing the drums|Walking a dog|An astronaut|A sleepy lion|Throwing a snowball|A ballet dancer|Fishing|A wizard|Climbing a ladder|A kangaroo|Blowing out candles|Frozen|The Lion King|Opening a present|A zombie|Washing your hair|A snake|Driving a bus|A chicken laying an egg|Skipping with a rope|Being very cold|Catching a butterfly|A magician'),
+  t:W('Taking a selfie|A goalkeeper saving a penalty|Harry Potter|A strict teacher|Riding a rollercoaster|Star Wars|Losing your phone|A chef on a TV show|Spider-Man|Bowling a strike|A weather presenter|Walking on the Moon|Jurassic Park|Stuck in a lift|Playing video games|A tightrope walker|The Hunger Games|Popping a balloon|Trying not to laugh|A football referee|Finding Nemo|Surfing|A haunted house|Being chased by a wasp|Toy Story|Putting up a tent|A detective|Late for school|Shrek|A lifeguard|Learning to skateboard|The Titanic|Texting while walking|Sneaking downstairs at midnight|Charlie and the Chocolate Factory|A mime in a box'),
+  g:W('Assembling flat-pack furniture|A job interview|The Great British Bake Off|Parallel parking|Jaws|Finding a parking space|Dirty Dancing|A nervous best man giving a speech|Putting out the bins in the rain|Pride and Prejudice|Trying to fold a fitted sheet|The Italian Job|Being on a video call while muted|Mission: Impossible|Airport security|Doctor Who|Dancing like nobody is watching|The Sound of Music|Assembling a barbecue|Romeo and Juliet|Pretending to like a present|Titanic|A yoga class|Losing the TV remote|Strictly Come Dancing|Waiting on hold|Sherlock Holmes|Back to the Future|Stepping on a piece of Lego|A wine tasting|Les Misérables|Running for a train|The Hound of the Baskervilles|Teaching a teenager to drive|Mamma Mia!|Changing a duvet cover')},
+ draw:{
+  k:W('Snowman|Cat|Ice cream|Rainbow|Rocket|Castle|Spider|Birthday cake|Banana|Umbrella|Tractor|Octopus|Pizza|Crown|Butterfly|Bicycle|Snail|Treasure chest|Dragon|Lighthouse|Sandwich|Robot|Whale|Cactus|Sunglasses|Tent|Giraffe|Jellyfish|Volcano|Guitar|Football|Hedgehog|Pirate ship|Caterpillar|Igloo|Dinosaur'),
+  t:W('Skateboard|Haunted house|Unicorn|Traffic jam|Trampoline|Desert island|Vampire|Rollercoaster|Astronaut|Scarecrow|Beehive|Submarine|Headphones|Hot-air balloon|Mermaid|Waterfall|Escalator|Fire engine|Werewolf|Windmill|Penalty shoot-out|Sleepover|Popcorn|Parachute|Magnet|Time machine|Eiffel Tower|Maze|Alien|Swimming pool|Lightning|Detective|Ninja|Bunk bed|Chess|Homework'),
+  g:W('Midlife crisis|Speed limit|Stonehenge|Deadline|Black hole|Escape room|Inflation|Leaning Tower of Pisa|Mortgage|Jet lag|Family tree|Couch potato|Bermuda Triangle|Cold feet|Piggy bank|Blind date|Loch Ness Monster|Rush hour|Crocodile tears|Elephant in the room|Marathon|Spilling the beans|Global warming|Storm in a teacup|Brainstorm|Butterflies in your stomach|Night owl|Allotment|Pub quiz|Car boot sale|Sleepwalking|Heatwave|Raining cats and dogs|Internet|Gravity|Hitchhiker')}
+};
+
+/* ---------- pages ---------- */
+if(typeof window!=='undefined'){
+const KEY='familyquiz-games',COL={act:'#7440a8',draw:'#0b7a80'},TITLE={charades:'Charades',draw:'Draw it',chess:'Three-player chess'};
+const T0=()=>({opt:{act:{secs:60,rounds:1,how:'card'},draw:{secs:90,rounds:1,how:'card'},as:'teams',tm:{}},act:null,draw:null,used:[],chess:null,hist:[],who:null,turn:true,sel:null});
+let S=T0(),X=null,view='',root=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.opt)S={...T0(),...s,opt:{...T0().opt,...s.opt}}}catch(e){}
+const esc=s=>X.esc(s),$=s=>root.querySelector(s);
+const B=(d,t,c='',x='')=>`<button class="${c}" data-g="${d}" ${x}>${t}</button>`;
+
+/* piece shapes on a 40 x 40 board */
+const PIECE={p:'M20 7a6 6 0 0 1 4 10.500c1 5 4 7 4 13.500H12c0-6.500 3-8.500 4-13.500A6 6 0 0 1 20 7zM10 32h20v4H10z',r:'M10 7h5v4h3V7h4v4h3V7h5v9l-4 3v9l3 3H11l3-3v-9l-4-3zM9 32h22v4H9z',n:'M12 31c0-7 6-9 5-14-2 2-5 3-7 3l-2-4c3-4 5-9 10-11l1-3 3 3c8 2 10 12 9 26zM9 32h22v4H9z',b:'M20 3a2.500 2.500 0 0 1 1.500 4.500C27 12 29 16 29 20c0 4-3 6-5 7l2 4H14l2-4c-2-1-5-3-5-7 0-4 2-8 7.500-12.500A2.500 2.500 0 0 1 20 3zM9 32h22v4H9z',q:'M7 11l6 8 2-13 5 12 5-12 2 13 6-8-4 20H11zM9 32h22v4H9z',k:'M18 2h4v3h3v4h-3v4c8-2 12 3 10 9-1 4-4 5-5 9H13c-1-4-4-5-5-9-2-6 2-11 10-9V9h-3V5h3zM9 32h22v4H9z'};
+const KN={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},FILL=[['#fff','#22252c'],['#d3202f','#4a0610'],['#22252c','#f4f4f2']];
+const piece=(x,cx,cy,s,out)=>`<path d="${PIECE[x[1]]}" transform="translate(${(cx-20*s).toFixed(1)} ${(cy-20*s).toFixed(1)}) scale(${s})" fill="${out?'#a4a6ab':FILL[x[0]][0]}" stroke="${out?'#6d7078':FILL[x[0]][1]}" stroke-width="1.6" stroke-linejoin="round" pointer-events="none"/>`;
+/* corner points of a square, with player "seat" at the bottom */
+function shape(n,seat){
+  const V=k=>{const a=(120-60*(k-2*seat))*Math.PI/180;return[300*Math.cos(a),300*Math.sin(a)]},mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const [q,i,j]=cell(n),v=V(q),mi=mid(v,V(q+1)),mj=mid(v,V(q-1));
+  const P=(s,t)=>[0,1].map(k=>v[k]*(1-s)*(1-t)+mi[k]*s*(1-t)+mj[k]*(1-s)*t);
+  return[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>P(a/4,b/4));
+}
+function board(g,seat,live){
+  const ms=live&&S.sel!=null?moves(g,S.sel):[],chk=[0,1,2].filter(p=>!g.out.includes(p)&&inCheck(g,p)).map(p=>kingOf(g.b,p));
+  let a='',b='';
+  for(let n=0;n<96;n++){
+    const s=shape(n,seat),x=g.b[n],[q,i,j]=cell(n),c=[0,1].map(k=>s.reduce((t,p)=>t+p[k],0)/4),hit=ms.find(m=>m.z===n);
+    const fill=n===S.sel&&live?'#f2c230':chk.includes(n)?'#f08a8f':g.last&&g.last.includes(n)?((i+j+q)%2?'#f5e3a0':'#cdb457'):(i+j+q)%2?'#eeeae0':'#86a09b';
+    const lab=`${NAMES[home(n)]} side ${'abcdefgh'[file(n)]}${rank(n)+1}${x?', '+(g.out.includes(x[0])?'out of play ':'')+NAMES[x[0]]+' '+KN[x[1]]:''}${hit?', can move here':''}`;
+    a+=`<polygon points="${s.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${fill}" stroke="#4d5f5b" stroke-width="1"${live?` data-g="sq" data-n="${n}" tabindex="${x&&x[0]===g.t||hit?0:-1}" role="button" aria-label="${lab}"`:''}/>`;
+    if(x)b+=piece(x,c[0],c[1],live?.98:.98,g.out.includes(x[0]));
+    if(hit)b+=x?`<circle cx="${c[0]}" cy="${c[1]}" r="20" fill="none" stroke="#15171c" stroke-width="4" pointer-events="none"/>`:`<circle cx="${c[0]}" cy="${c[1]}" r="8" fill="#15171c" fill-opacity=".6" pointer-events="none"/>`;
+  }
+  return `<svg class="tri" viewBox="-306 -266 612 532" ${live?'role="group" aria-label="Chess board"':'aria-hidden="true"'}>${a}${b}</svg>`;
+}
+
+const ICON={
+ act:'<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 150V0h42q-4 80-42 150zM200 150V0h-42q4 80 42 150z" fill="#4d2673"/><path d="M0 0h200v16q-25 16-50 0t-50 0-50 0-50 0z" fill="#e9b949"/><ellipse cx="100" cy="138" rx="56" ry="8" fill="#0003"/><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M100 66v34l-20 34M100 100l24 32M100 74L68 58 60 34M100 74l34 6 12-24"/></g><circle cx="100" cy="46" r="14" fill="#fff"/></svg>',
+ draw:'<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="26" y="14" width="138" height="110" rx="6" fill="#fff"/><path d="M42 104l28-38 20 24 16-18 30 32z" fill="none" stroke="#1d62c4" stroke-width="6" stroke-linejoin="round"/><circle cx="132" cy="44" r="12" fill="none" stroke="#ee7a1d" stroke-width="6"/><g transform="rotate(40 150 92)"><path d="M140 40h20v66h-20z" fill="#f2c230"/><path d="M150 40h10v66h-10z" fill="#d6a51b"/><path d="M140 106h20l-10 22z" fill="#f3d9b5"/><path d="M146 119h8l-4 9z" fill="#15171c"/><path d="M140 28h20v12h-20z" fill="#d3202f"/></g></svg>'};
+function hub(){
+  const busy=k=>S[k]&&S[k].ph!=='end'?'Continue':'Play';
+  return `<h1 class="ptitle">Games</h1><div class="cards">
+  <section style="--c:${COL.act}">${ICON.act}<h2>Charades</h2><p>Act out the word without talking while your team guesses. Words match the actor’s age.</p>${B('open',busy('act'),'go','data-v="charades"')}</section>
+  <section style="--c:${COL.draw}">${ICON.draw}<h2>Draw it</h2><p>Sketch the word on screen before time runs out. No letters or numbers allowed.</p>${B('open',busy('draw'),'go','data-v="draw"')}</section>
+  <section style="--c:#22252c">${board(setup(),0,false)}<h2>Three-player chess</h2><p>Three armies, one six-sided board. The last king standing wins.</p>${B('open',S.chess&&!S.chess.over?'Continue':'Play','go','data-v="chess"')}</section></div>`;
+}
+
+/* ---------- charades and drawing ---------- */
+const kind=()=>view==='draw'?'draw':'act',P=()=>S[kind()];
+const teamOf=i=>S.opt.tm[i]??i%2;
+const solo=()=>S.opt.as==='solo'||X.players().length<4;
+const actor=g=>g.solo?g.u[g.t%g.u.length]:(m=>m[(g.t>>1)%m.length])(g.u[g.t%2].pl);
+function turns(){
+  const ps=X.players(),r=S.opt[kind()].rounds;
+  return solo()?ps.length*r:2*Math.max(...[0,1].map(t=>ps.filter((_,i)=>teamOf(i)===t).length))*r;
+}
+function word(g){
+  const l=WORDS[g.k][actor(g).l]||WORDS[g.k].t;let f=l.filter(w=>!S.used.includes(g.k+w));
+  if(!f.length){S.used=S.used.filter(u=>!l.some(w=>u===g.k+w));f=l.filter(w=>w!==g.w)}
+  g.w=f[Math.random()*f.length|0];S.used.push(g.k+g.w);
+}
+function begin(){
+  const k=kind(),o=S.opt[k],ps=X.players().map((p,i)=>({n:p.n.trim()||'Player '+(i+1),l:p.l,s:0,i})),so=solo();
+  S[k]={k,solo:so,n:turns(),secs:o.secs,how:k==='act'&&!so?o.how:'card',t:0,ph:'ready',w:'',left:o.secs,got:[],ink:[],u:so?ps:[0,1].map(t=>({n:t?'Team B':'Team A',s:0,pl:ps.filter(p=>teamOf(p.i)===t)}))};
+}
+function next(g){g.t++;g.got=[];g.ink=[];g.left=g.secs;if(g.t>=g.n){g.ph='end';return}g.ph='ready'}
+function partySetup(){
+  const k=kind(),o=S.opt[k],ps=X.players(),so=solo(),sz=[0,1].map(t=>ps.filter((_,i)=>teamOf(i)===t).length),ok=so?ps.length>1:sz.every(n=>n>1);
+  const pick=(id,opts,v)=>`<select id="g-${id}" data-o="${id}">${opts.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select>`;
+  return `<section class="hero" style="--field:${COL[k]}"><div><h1>${TITLE[view]}</h1><p style="color:#fff">${k==='act'?'Act out the secret word. No talking, no sounds and no pointing at things in the room.':'Draw the secret word on this screen, or on paper. No letters, numbers or talking.'} ${so?'The first person to guess it and the '+(k==='act'?'actor':'artist')+' both score a point.':'Your own team guesses, and each word is worth a point.'}</p><div class="bar">${B('begin','Start the game','go',ok?'':'disabled')}<span>${ok?`${turns()} turns, about ${Math.max(1,Math.round(turns()*(o.secs*.7+30)/60))} minutes`:so?'You need at least two players.':'Each team needs at least two players.'}</span></div></div>${ICON[k]}</section>
+  <div class="setup"><section><h2 class="sub">Players</h2>${X.roster(so?null:i=>B('team',teamOf(i)?'Team B':'Team A','',`data-i="${i}" id="g-t${i}" aria-label="In ${teamOf(i)?'Team B':'Team A'}. Swap team"`))}</section>
+  <section><h2 class="sub">Options</h2><div class="grid"><label>Play as${pick('as',[['teams','Two teams'],['solo','Everyone for themselves']],so?'solo':'teams')}</label><label>Time for each turn${pick('secs',[[45,'45 seconds'],[60,'60 seconds'],[90,'90 seconds'],[120,'2 minutes']],o.secs)}</label><label>Goes each${pick('rounds',[[1,'One'],[2,'Two'],[3,'Three']],o.rounds)}</label>${k==='act'&&!so?`<label>Cards${pick('how',[['card','One word a turn, on a shared screen'],['hold','As many as you can, actor holds the phone']],o.how)}</label>`:''}</div>${ps.length<4?'<p class="note" style="margin-top:12px">Teams need four or more players.</p>':''}</section></div>`;
+}
+function scores(g){return `<div id="row">${g.u.map((u,i)=>`<div class="b pt${g.ph!=='end'&&(g.solo?i===g.t%g.u.length:i===g.t%2)?' now':''}"><strong>${u.s}</strong><span>${esc(u.n)}${g.solo?'':`<small>${esc(u.pl.map(p=>p.n).join(', '))}</small>`}</span></div>`).join('')}</div>`}
+function partyStage(g){
+  const a=esc(actor(g).n),d=g.k==='draw',up=`<p class="lead" id="up"${g.left>0?' hidden':''}>Time’s up! Last guesses.</p>`;
+  switch(g.ph){
+    case 'ready':return g.how==='hold'?`<h1>${a} is up</h1><p class="lead">Hold the phone so only you can see it. Act as many words as you can before time runs out.</p>${B('go','Start the clock','go')}`:`<h1>${a} is up</h1><p class="lead">Everyone else, look away! A helper can whisper the word if the reading is tricky.</p>${B('card','Show '+a+' the word','go')}`;
+    case 'card':return `<p class="lead">Only ${a} should see this</p><h1>${esc(g.w)}</h1><div class="acts">${B('go',d?'Hide it and draw':'Hide it and act','go')}${B('other','Different word','no')}</div>`;
+    case 'go':{
+      if(g.how==='hold')return `<h1>${esc(g.w)}</h1><p class="lead">${g.got.length===1?'1 word':g.got.length+' words'} guessed</p><div class="acts">${B('hit','Got it','go')}${B('miss','Skip','no')}</div>`;
+      const end=g.solo?`<p class="lead">Who guessed it?</p><div class="acts">${g.u.map((u,i)=>i===g.t%g.u.length?'':B('guess',esc(u.n),'go',`data-i="${i}"`)).join('')}${B('none','Nobody','no')}</div>`:`<div class="acts">${B('hit1','They guessed it','go')}${B('none','Nobody got it','no')}</div>`;
+      return d?`${up}<canvas id="pad" aria-label="Drawing board"></canvas><div class="acts ink">${['#15171c','#d3202f','#1d62c4','#177a45','#ee7a1d','#8a4b2b'].map((c,i)=>B('ink','',(S.col||'#15171c')===c?'on':'',`style="--c:${c}" data-c="${c}" aria-label="${['Black','Red','Blue','Green','Orange','Brown'][i]}" aria-pressed="${(S.col||'#15171c')===c}"`)).join('')}${B('rub','Undo line','no')}${B('clear','Clear','no')}</div>${end}`
+        :`<h1>${a} is acting</h1>${up}<p class="lead">Shout out your guesses.</p>${end}`}
+    case 'done':return `<p class="lead">${g.how==='hold'?'Time’s up':'The word was'}</p><h1>${g.how==='hold'?(g.got.length===1?'1 word':g.got.length+' words')+' guessed':esc(g.w)}</h1>${g.how==='hold'&&g.got.length?`<p class="lead">${esc(g.got.join(', '))}</p>`:''}<p class="lead">${esc(g.msg)}</p>${B('next',g.t+1>=g.n?'See the result':'Next turn','go')}`;
+    case 'end':{const m=Math.max(...g.u.map(u=>u.s)),w=g.u.filter(u=>u.s===m).map(u=>esc(u.n));return `<h1>${w.length===1?w[0]+' wins!':w.length===g.u.length?'It’s a draw!':w.slice(0,-1).join(', ')+' and '+w.at(-1)+' win!'}</h1><ol class="rank">${[...g.u].sort((x,y)=>y.s-x.s).map(u=>`<li><span>${esc(u.n)}</span><span>${u.s}</span></li>`).join('')}</ol><div class="acts">${B('begin','Play again','go')}${B('quit','Change the teams','no')}</div>`}
+  }
+  return '';
+}
+function party(){
+  const g=P();if(!g)return partySetup();const timed=g.ph==='go';
+  return `<div class="game">${scores(g)}<section id="card" style="--c:${g.ph==='end'?'#22252c':COL[g.k]};--k:#fff"><div class="bar"><span>${TITLE[view]}${g.ph==='end'?'':`, turn ${g.t+1} of ${g.n}`}</span>${timed?'<span id="secs"></span>':''}</div>${timed?'<div id="time" role="presentation"><i></i></div>':''}<div id="stage">${partyStage(g)}</div></section><div class="bar tools">${g.ph==='end'?'':S.sure?`<span>Stop this game and lose the scores?</span>${B('quit','Stop the game','main')}${B('keep','Keep playing')}`:B('ask','Stop game')}</div></div>`;
+}
+/* the drawing board keeps its lines as fractions of its size, so they survive a resize */
+function ink(){
+  const c=$('#pad'),g=P();if(!c||!g)return;const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;
+  if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.fillStyle='#fff';x.fillRect(0,0,w,h);x.lineCap=x.lineJoin='round';
+  for(const l of g.ink){x.strokeStyle=l.c;x.lineWidth=Math.max(3,w/130);x.beginPath();l.p.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*w,p[1]*h));if(l.p.length===1)x.lineTo(l.p[0][0]*w+.1,l.p[0][1]*h);x.stroke()}
+}
+function pad(){
+  const c=$('#pad'),g=P();if(!c)return;let line=null;
+  const pt=e=>{const r=c.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
+  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}line={c:S.col||'#15171c',p:[pt(e)],id:e.pointerId};g.ink.push(line);ink()};
+  c.onpointermove=e=>{if(!line||line.id!==e.pointerId)return;for(const v of e.getCoalescedEvents?.()||[e])line.p.push(pt(v));if(!line.p.length)line.p.push(pt(e));ink()};
+  c.onpointerup=c.onpointercancel=()=>{line=null;save()};
+  ink();
+}
+
+/* ---------- chess page ---------- */
+function names(){const ps=X.players(),kids=ps.map((p,i)=>i).filter(i=>ps[i].l!=='g'),a=[...kids,...ps.map((_,i)=>i).filter(i=>!kids.includes(i))];return[0,1,2].map(i=>ps[a[i]]?.n||NAMES[i])}
+const who=p=>{const n=(S.who||names())[p];return n&&n!==NAMES[p]?n:NAMES[p]};
+const RULE=`<details><summary>How three-player chess works</summary><ul><li>White starts, then play goes clockwise: White, Black, Red.</li><li>Pieces move as in normal chess. Lines bend as they cross the middle. Tap a piece to see where it can go.</li><li>A bishop or queen moving diagonally through the exact centre can choose either of two ways on.</li><li>Pawns head away from their own side and become a queen when they reach an opponent’s back row.</li><li>If you are in check on your turn, you must get out of it. If you can’t, it’s checkmate and you are out.</li><li>Pieces of a player who is out turn grey. They stay as obstacles, can be captured, and no longer attack.</li><li>If you have no legal move but aren’t in check, you miss a turn. With two players left, that is a draw.</li><li>Castling is allowed. En passant is not used. The last player left wins.</li></ul></details>`;
+const VAL={p:1,n:3,b:3,r:5,q:9,k:0};
+function chess(){
+  const g=S.chess;
+  if(!g){const n=S.who||names();return `<div class="duo">${board(setup(),0,false)}<section><h1 class="ptitle">Three-player chess</h1><p>One screen, three players. The board can turn so that whoever is moving is at the bottom.</p><div class="grid" style="margin:18px 0">${[0,2,1].map(p=>`<label>${NAMES[p]}<input id="g-w${p}" data-w="${p}" maxlength="18" value="${esc(n[p])}"></label>`).join('')}</div>${B('cstart','Start the game','main')}${RULE}</section></div>`}
+  const seat=S.turn&&!g.over?g.t:0,o=g.over;
+  const pts=p=>g.taken.filter(t=>t[0]===p).reduce((s,t)=>s+VAL[t[2]],0);
+  return `<div class="duo">${board(g,seat,!o)}<section><h1 class="ptitle" id="cturn" tabindex="-1">${o?(o.win!=null?esc(who(o.win))+' wins!':'It’s a draw'):esc(who(g.t))+' to move'}</h1><p role="status">${esc((g.note||'')+(o?.why?o.why+'.':''))||'&nbsp;'}</p>
+  <div id="row" class="side">${[0,2,1].map(p=>`<div class="b${!o&&g.t===p?' now':''}"><svg viewBox="0 0 40 40" aria-hidden="true">${piece([p,'k'],20,20,.95,g.out.includes(p))}</svg><span>${esc(who(p))}<small>${NAMES[p]}, ${g.out.includes(p)?'out':pts(p)+' points taken'}</small></span></div>`).join('')}</div>
+  <div class="bar">${S.sure?`<span>${S.sure==='resign'?esc(who(g.t))+' gives up?':'Stop this game?'}</span>${B(S.sure,S.sure==='resign'?'Give up':'Stop the game','main')}${B('keep','Keep playing')}`:o?B('cnew','New game','main')+B('cundo','Undo','',S.hist.length?'':'disabled'):B('cundo','Undo','',S.hist.length?'':'disabled')+B('ask','Give up','','data-a="resign"')+B('ask','Stop game','','data-a="cnew"')}</div>
+  <label class="ck"><input type="checkbox" id="g-turn"${S.turn?' checked':''}>Turn the board for each player</label>${RULE}</section></div>`;
+}
+
+/* ---------- actions ---------- */
+const good=()=>X.sting(true);
+const DO={
+  open(b){X.go(b.dataset.v)},
+  begin(){begin()},quit(){S[kind()]=null;S.sure=0},ask(b){S.sure=b.dataset.a||1},keep(){S.sure=0},
+  team(b){const i=b.dataset.i;S.opt.tm[i]=teamOf(+i)?0:1},
+  card(){const g=P();word(g);g.ph='card'},other(){word(P())},
+  go(){const g=P();if(g.how==='hold')word(g);g.left=g.secs;g.ph='go'},
+  hit(){const g=P();g.got.push(g.w);g.u[g.t%2].s++;good();word(g)},miss(){word(P())},
+  hit1(){const g=P();g.u[g.t%2].s++;g.msg='A point for '+g.u[g.t%2].n+'.';g.ph='done';good()},
+  guess(b){const g=P(),u=g.u[+b.dataset.i],a=actor(g);u.s++;a.s++;g.msg=`A point each for ${u.n} and ${a.n}.`;g.ph='done';good()},
+  none(){const g=P();g.msg='No points this time.';g.ph='done'},
+  next(){next(P())},
+  ink(b){S.col=b.dataset.c},rub(){P().ink.pop()},clear(){P().ink=[]},
+  cstart(){S.who=S.who||names();S.chess=setup();S.hist=[];S.sel=null},
+  cnew(){S.chess=null;S.hist=[];S.sel=null;S.sure=0},
+  cundo(){if(S.hist.length){S.chess=S.hist.pop();S.sel=null}},
+  resign(){const g=structuredClone(S.chess);S.hist.push(S.chess);g.out.push(g.t);S.chess=pass(g,[0,1,2].map(who));S.chess.note=who(g.out.at(-1))+' gave up. '+S.chess.note;S.sel=null;S.sure=0},
+  sq(b){
+    const n=+b.dataset.n,g=S.chess,x=g.b[n],m=S.sel!=null&&moves(g,S.sel).find(m=>m.z===n);
+    if(m){S.hist.push(g);if(S.hist.length>40)S.hist.shift();S.chess=play(g,m,[0,1,2].map(who));S.sel=null;if(S.chess.over)good()}
+    else S.sel=x&&x[0]===g.t&&n!==S.sel?n:null;
+  }
+};
+function act(b){
+  const k=b.dataset.g,foc=b.id||(k==='sq'&&b.dataset.n);if(k!=='ask')S.sure=k==='keep'?0:S.sure&&['resign','cnew','quit'].includes(k)?S.sure:0;
+  DO[k](b);if(k==='open')return;draw();save();
+  const t=k==='sq'?root.querySelector(`[data-n="${foc}"]`):b.id?document.getElementById(b.id):$('#stage h1,#cturn');
+  if(t){if(!t.matches('button,polygon'))t.tabIndex=-1;t.focus({preventScroll:true})}
+}
+function paint(){const g=P(),i=$('#time i');if(!g||!i)return;i.style.transform=`scaleX(${g.left/g.secs})`;$('#secs').textContent=g.left+' seconds';const u=$('#up');if(u)u.hidden=g.left>0}
+function draw(){
+  root.innerHTML=view==='games'?hub():view==='chess'?chess():party();
+  if(view==='charades'||view==='draw'){paint();pad()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!b.disabled&&root?.contains(b))act(b)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('polygon[data-g]')){e.preventDefault();act(e.target)}});
+document.addEventListener('input',e=>{
+  const t=e.target,o=t.dataset?.o;if(!X)return;
+  if(o){if(o==='as')S.opt.as=t.value;else S.opt[kind()][o]=o==='how'?t.value:+t.value;draw();document.getElementById(t.id)?.focus()}
+  else if(t.dataset?.w){S.who=S.who||names();S.who[t.dataset.w]=t.value.trim()}
+  else if(t.id==='g-turn'){S.turn=t.checked;draw();document.getElementById(t.id).focus()}
+  else return;
+  save();
+});
+addEventListener('resize',()=>{if(root&&view==='draw')ink()});
+setInterval(()=>{
+  if(!root||document.hidden||!(view==='charades'||view==='draw'))return;const g=P();if(!g||g.ph!=='go'||g.left<=0)return;
+  g.left--;paint();if(g.left===0){X.sting(false);if(g.how==='hold'){g.msg=`${g.got.length===1?'1 point':g.got.length+' points'} for ${g.u[g.t%2].n}.`;g.ph='done';draw()}}
+  if(g.left%5===0)save();
+},1000);
+window.GAMES={views:['games','charades','draw','chess'],show(el,v,x){X=x;root=el;view=v;draw()},hide(){root=null}};
+}
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS={
+ mov:{n:'Christmas films',c:'#d92b23',k:'#fff',how:'Questions about festive films, old and new.'},
+ pic:{n:'Picture round',c:'#0b7a80',k:'#fff',how:'Close-ups that slowly zoom out, shadows, flags, counting and memory tests. Shout when you know it.'},
+ song:{n:'Finish the song',c:'#0c7a45',k:'#fff',how:'Finish the line, the title or name the singer. Singing it is encouraged.'},
+ emo:{n:'Emoji puzzles',c:'#b9d53a',k:'#2c0912',how:'Work out the film, song or story from the little pictures.'},
+ food:{n:'Festive food',c:'#f5b82e',k:'#2c0912',how:'Everything on the table, in the stocking or left out for Santa.'},
+ tune:{n:'Name that tune',c:'#f08a24',k:'#2c0912',how:'Turn the volume up. Some tunes are fast, slow or even backwards. Play it as often as you like.'},
+ world:{n:'Around the world',c:'#1c6db5',k:'#fff',how:'How other countries celebrate.'},
+ santa:{n:'Santa and traditions',c:'#f59ab5',k:'#2c0912',how:'Reindeer, stockings, stories and customs.'},
+ act:{n:'Act it out',c:'#7440a8',k:'#fff',how:'One player gets a secret card. No talking: act it or hum it until someone guesses.'}
+};
+Object.assign(CATS,{
+ geo:{n:'Geography',c:'#1d62c4',k:'#fff',how:'Countries, capitals, rivers and mountains.'},
+ ent:{n:'Entertainment',c:'#c9307a',k:'#fff',how:'Film, television, music and games.'},
+ his:{n:'History',c:'#f2c230',k:'#15171c',how:'People, dates and events that shaped the world.'},
+ art:{n:'Arts and books',c:'#7a4a2b',k:'#fff',how:'Authors, artists and famous characters.'},
+ sci:{n:'Science and nature',c:'#177a45',k:'#fff',how:'Animals, space, the body and how things work.'},
+ spo:{n:'Sport and leisure',c:'#ee7a1d',k:'#15171c',how:'Sport, games and pastimes.'},
+ ani:{n:'Animals',c:'#177a45',k:'#fff',how:'Creatures big, small and strange.'},
+ spc:{n:'Space and science',c:'#4338a8',k:'#fff',how:'Planets, the body and how things work.'},
+ scr:{n:'Films and games',c:'#c9307a',k:'#fff',how:'Heroes, monsters and favourite characters.'},
+ sto:{n:'Books and stories',c:'#ee7a1d',k:'#15171c',how:'Famous books and the people in them.'},
+ wld:{n:'Around the globe',c:'#0b7a80',k:'#fff',how:'Countries, cities and flags.'},
+ brn:{n:'Brain teasers',c:'#f2c230',k:'#15171c',how:'Riddles, numbers and tricky thinking.'},
+ gen:{n:'General knowledge',c:'#1d62c4',k:'#fff',how:'A bit of everything.'},
+ nat:{n:'Science and nature',c:'#177a45',k:'#fff',how:'Animals, plants, space and the human body.'},
+ trad:{n:'Christmas traditions',c:'#c8202f',k:'#fff',how:'Crackers, cards, carols and where they all came from.'},
+ film:{n:'Film close-ups',c:'#0b7a80',k:'#fff',how:'A picture of clues from a Christmas film, starting very close up. It slowly zooms out, so shout when you know it.'},
+ hum:{n:'Hum that tune',c:'#ee7a1d',k:'#15171c',how:'One player gets a secret song and hums it. No words allowed. Everyone else guesses.'},
+ cha:{n:'Charades',c:'#7440a8',k:'#fff',how:'One player gets a secret card and acts it out without talking. Everyone else guesses.'}
+});
+/* a quiz is one of two kinds, which decides the rounds it can have */
+const KINDS={xmas:['mov','pic','song','emo','food','tune','world','santa','act'],gk:['geo','ent','his','art','sci','spo'],kids:['ani','spc','scr','sto','wld','brn'],xk:['gen','trad','film','nat','hum','cha']};
+/* rounds played from a secret card: what the screen says while the player performs */
+const ACT=['is on. What is it?','No talking. Shout out your guesses.'],SECRET={act:ACT,cha:ACT,hum:['is humming. Name that tune!','No words and no singing, just humming.']},PICS=['pic','film'];
+/* traditional cracker jokes */
+const JOKES=[['What do you get if you cross a snowman with a vampire?','Frostbite!'],['What do snowmen eat for breakfast?','Snowflakes!'],['What do you call a snowman with a six-pack?','An abdominal snowman!'],['Why are Christmas trees so bad at knitting?','They keep dropping their needles!'],['What do you get if you eat Christmas decorations?','Tinselitis!'],['Who delivers presents to baby sharks at Christmas?','Santa Jaws!'],['What kind of motorbike does Santa ride?','A Holly Davidson!'],['Why was the snowman looking through the carrots?','He was picking his nose!'],['What do Santa’s little helpers learn at school?','The elf-abet!'],['Who hides in the bakery at Christmas?','A mince spy!'],['What did Adam say on the day before Christmas?','It’s Christmas, Eve!'],['What do you get if you cross Santa with a duck?','A Christmas quacker!'],['Why did the turkey join the band?','Because it had the drumsticks!'],['How does Good King Wenceslas like his pizzas?','Deep pan, crisp and even!'],['What is the best Christmas present in the world?','A broken drum. You just can’t beat it!'],['What do you call a cat on the beach at Christmas?','Sandy Claws!'],['Why does Santa have three gardens?','So he can ho, ho, ho!'],['Which carol do they sing in the desert?','O camel ye faithful!'],['Where do snowmen go to dance?','To a snowball!'],['What does Santa suffer from if he gets stuck in a chimney?','Claustrophobia!'],['What do you call an elf who sings?','A wrapper!'],['Why did nobody bid for Rudolph and Blitzen on eBay?','Because they were two deer!']];
+const TIE={n:'Tie-break',c:'#5a5e68',k:'#fff'},ALLC={...CATS,tie:TIE};
+/* quizzes that come with the page; the ones people add live in the "quizzes" collection */
+const BUILT=[{id:'xmas',title:'Christmas quiz',kind:'xmas',date:'2026-12-24',file:'questions.json'},{id:'gk1',title:'General knowledge 1',kind:'gk',date:'2026-12-24',file:'quiz-gk1.json'},{id:'kids1',title:'Kids quiz 1',kind:'kids',date:'2026-12-24',file:'quiz-kids1.json',ages:'ages 7 to 14'},{id:'xkids',title:'Christmas kids quiz',kind:'xk',date:'2026-12-26',file:'quiz-xmas-kids.json',plain:true,secs:25,act:30,jokes:true,field:'#12372a',blurb:'Six rounds, with a cracker to pull between each one.',players:[['M','k'],['P','k'],['B','t'],['E','t'],['R','t'],['J1','t'],['J2','t']]}];
+const TIES=[['How many bones are in an adult human body?','206'],['How many keys are on a standard piano?','88'],['How many dots are there altogether on a pair of dice?','42'],['How many squares are on a chessboard, counting only the small ones?','64'],['How tall is the Eiffel Tower, in metres?','330'],['In which year was the first email sent?','1971'],['How many minutes are there in a week?','10,080']].map(([q,a],i)=>({id:'tie'+i,c:'tie',l:'a',q,a,x:[],m:null}));
+const LV={k:'Ages 6 to 8',t:'Ages 9 to 14',g:'Grown-up',a:'Everyone'};
+const SECS=40,LOOK=12,KEY='xmasquiz1',M=window.MEDIA,PW={zoom:'Zooms out slowly',shadow:'Shadow only',memory:'Memory test: shown, then hidden',plain:'Just show it'};
+/* a quiz marked plain never shows ages; a quiz can also set its own thinking time */
+const LVN={k:'Set 1',t:'Set 2',g:'Set 3',a:'Everyone'},lv=()=>{try{return here()?.plain?LVN:LV}catch(e){return LV}};
+const secs=c=>{const z=quiz(G()?.z||S.quiz);return SECRET[c]&&z?.act||z?.secs||SECS};
+const start0=()=>({view:'quizzes',quiz:'xmas',by:{xmas:['mov','pic','song','emo','tune','santa','act'],gk:[...KINDS.gk],kids:[...KINDS.kids],xk:[...KINDS.xk]},fx:true,music:true,players:[{n:'Age 7',l:'k'},{n:'Age 11',l:'t'},{n:'Age 12',l:'t'},{n:'Grown-up 1',l:'g'},{n:'Grown-up 2',l:'g'}],timer:true,used:[],g:null,el:0,left:SECS,f:{c:'',l:'',s:'',w:'live'},draft:null});
+let S=start0(),undo=[],packs={},docs=new Map(),added=new Map(),db=null,assets=null,sample=null,dbState='wait',Q=[],toastT,making=null;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rand=a=>a[Math.random()*a.length|0];
+
+/* a picture is {a: drawing} or {img: uploaded photo}, a tune is {t}; w says how it is shown or played */
+const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),num=(v,d,a,b)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d;
+function clean(m){
+  if(!m||typeof m!=='object')return null;
+  if(has(M.TUNES,m.t))return{t:m.t,w:has(M.WAYS,m.w)?m.w:'normal'};
+  const o={w:has(PW,m.w)?m.w:'plain',x:num(m.x,50,0,100),y:num(m.y,50,0,100),z:num(m.z,9,2,16)};
+  if(has(M.ART,m.a)||has(M.SCENES,m.a))return{...o,a:m.a};
+  if(typeof m.img==='string'&&/^[\w.-]{1,200}$/.test(m.img))return{...o,img:m.img};
+  return null;
+}
+const zoomAt=m=>{const t=Math.min(1,(G()?.zt||0)/30);return 1+(m.z-1)*(1-t)**2};
+function pic(m,fullView){
+  const st=!fullView&&m.w==='zoom'?` style="transform-origin:${m.x}% ${m.y}%;transform:scale(${zoomAt(m).toFixed(3)})"`:'';
+  return `<div class="pic ${m.w}${fullView?' full':''}">${m.img?`<img src="/_blob/${m.img}" alt="Quiz picture"${st}>`:`<svg viewBox="0 0 400 300" role="img" aria-label="Quiz picture"${st}>${M.art(m.a)}</svg>`}</div>`;
+}
+const player=(m,t)=>`<button class="play" data-do="play" data-t="${m.t}" data-w="${m.w}" data-label="${t}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 25V6l16-3v18" fill="none" stroke="currentColor" stroke-width="3.5"/><ellipse cx="7.500" cy="25" rx="5" ry="4" fill="currentColor"/><ellipse cx="23.500" cy="21" rx="5" ry="4" fill="currentColor"/></svg><span>${t}</span></button>`;
+const media=(m,done)=>!m?'':m.t?player(done?{t:m.t,w:'normal'}:m,done?(m.w==='normal'?'Hear it again':'Hear it played normally'):'Play the tune'):pic(m,done);
+
+/* quizzes: the built-in ones and the added ones, newest first */
+function quizzes(){
+  const a=[];
+  for(const [id,d] of added)if(d&&typeof d==='object'&&Array.isArray(d.qs))a.push({id,title:String(d.title||'Untitled quiz').slice(0,80),kind:d.kind==='kids'?'kids':'gk',date:/^\d{4}-\d\d-\d\d$/.test(d.date)?d.date:'',t:+d.t||0,mine:true});
+  return [...a,...BUILT.map(b=>({...b,t:0}))].sort((x,y)=>y.date.localeCompare(x.date)||y.t-x.t);
+}
+const quiz=id=>quizzes().find(z=>z.id===id)||null,here=()=>quiz(S.quiz)||BUILT[0];
+/* the questions of one quiz, with saved changes laid over them */
+function bank(id){
+  const kind=quiz(id)?.kind||'xmas',ok=c=>KINDS[kind].includes(c)||c==='tie',m=new Map(),opts=x=>Array.isArray(x)?x.map(String).slice(0,5):[];
+  for(const [i,c,l,q,a,x,md] of packs[id]||[])m.set(i,{id:i,c,l,q,a,x,m:clean(md),src:'pack'});
+  (added.get(id)?.qs||[]).forEach((d,i)=>{if(d&&ok(d.c)&&has(LV,d.l)&&d.q){const k=id+'-'+i;m.set(k,{id:k,c:d.c,l:d.l,q:String(d.q),a:String(d.a??''),x:opts(d.x),m:null,src:'pack'})}});
+  for(const [i,d] of docs){
+    if(!d||typeof d!=='object'||(d.z||'xmas')!==id)continue;
+    if(d.hidden){const o=m.get(i);if(o)o.hidden=true;continue}
+    if(!ok(d.c)||!has(LV,d.l)||!d.q)continue;
+    m.set(i,{id:i,c:d.c,l:d.l,q:String(d.q),a:String(d.a??''),x:opts(d.x),m:clean(d.m),src:m.has(i)?'edited':'added'});
+  }
+  return [...m.values()];
+}
+const merge=()=>{Q=bank(here().id)};
+const live=()=>{const b=bank(G()?.z||here().id).filter(q=>!q.hidden);return b.some(q=>q.c==='tie')?b:[...b,...TIES]};
+const rounds=()=>S.by[here().kind];
+
+/* game */
+const G=()=>S.g,cur=()=>S.g.p[S.g.t],full=p=>G().o.every(c=>p.w[c]),score=p=>Object.keys(p.w).length+(p.s||0);
+function snap(){undo.push(JSON.stringify(S.g));if(undo.length>60)undo.shift()}
+function begin(){
+  const g=G();g.star=false;g.q=null;g.done=false;
+  if(g.r<g.o.length)draw(g.o[g.r]);
+  else if(full(cur())){g.star=true;draw(rand(g.o.filter(c=>!SECRET[c]).length?g.o.filter(c=>!SECRET[c]):g.o))}
+  else g.ph='pick';
+}
+function draw(c){
+  const g=G(),near={k:['k','t'],t:['t','g','k'],g:['g','t']}[c==='tie'?'':cur().l]||['a'];
+  let pool=[];
+  for(const l of near){
+    const all=live().filter(q=>q.c===c&&(c==='tie'||q.l===l||q.l==='a'));
+    if(!all.length)continue;
+    pool=all.filter(q=>!S.used.includes(q.id));
+    if(!pool.length){S.used=S.used.filter(id=>!all.some(q=>q.id===id));pool=all.filter(q=>q.id!==g.q?.id);if(!pool.length)pool=all}
+    break;
+  }
+  g.cat=c;g.zt=0;g.heard=false;g.look=LOOK;S.left=secs(c);g.done=false;g.pick=null;
+  if(!pool.length){g.q=null;g.ph='none';return}
+  const q=rand(pool);S.used.push(q.id);
+  g.q={id:q.id,q:q.q,a:q.a,m:q.m};g.opt=q.x.length?shuffle([q.a,...q.x]):[];
+  g.ph=c==='tie'?'tie':SECRET[c]?'peek':q.m?.w==='memory'?'look':'q';
+}
+function award(ok){
+  const g=G(),p=cur();g.last=null;
+  if(ok){if(g.star)p.s=1;else p.w[g.cat]=1;g.last=[g.t,g.star?'star':g.cat]}
+}
+function next(){
+  const g=G();g.t++;
+  if(g.t>=g.p.length){g.t=0;g.r++;if(g.r>g.o.length)return finish();g.ph='intro';g.cat=g.o[g.r]||null;g.q=null;if(quiz(g.z)?.jokes)joke()}
+  else begin();
+}
+/* a cracker joke between rounds, never the same one twice until they have all been told */
+function joke(){
+  const g=G();S.jk=Array.isArray(S.jk)?S.jk:[];
+  let f=JOKES.map((_,i)=>i).filter(i=>!S.jk.includes(i));if(!f.length){S.jk=[];f=JOKES.map((_,i)=>i)}
+  const i=rand(f);S.jk.push(i);g.jk={q:JOKES[i][0],a:JOKES[i][1],st:0};g.ph='joke';
+}
+function finish(){
+  const g=G(),top=Math.max(...g.p.map(score));g.top=g.p.map((p,i)=>score(p)===top?i:-1).filter(i=>i>=0);
+  g.last=null;
+  if(g.top.length>1&&top>0){g.shown=false;draw('tie');if(g.ph==='tie')return}
+  g.ph='end';g.win=g.top;
+}
+const nextName=k=>(k==='kids'?'Kids quiz ':'General knowledge ')+(quizzes().filter(z=>z.kind===k).length+1);
+const go=v=>{S.view=v;try{history.replaceState(null,'','#'+v)}catch(e){}scrollTo(0,0)};
+const DO={
+  view(b){go(b.dataset.v)},
+  open(b){
+    const old=S.g,oz=S.quiz;S.quiz=b.dataset.z;merge();
+    if(old&&old.z!==S.quiz){S.g=null;undo=[];if(old.ph!=='end')toast('The game in progress was stopped.',()=>{S.g=old;S.quiz=oz;merge();go('play');render()})}
+    const z=quiz(S.quiz);if(z?.players&&S.seen?.[z.id]!==z.players.length){S.players=z.players.map(([n,l])=>({n,l}));S.seen={...S.seen,[z.id]:z.players.length}}
+    go('play');
+  },
+  pull(){snap();G().jk.st=1;if(S.fx)M.snap()},
+  punch(){snap();G().jk.st=2;if(S.fx)M.sting(true)},
+  joked(){snap();G().ph='intro'},
+  qs(b){S.quiz=b.dataset.z;S.draft=null;S.f={c:'',l:'',s:'',w:'live'};merge();go('questions')},
+  make(){S.making={title:nextName('gk'),theme:'',kind:'gk'}},
+  unmake(){making?.abort();S.making=null},
+  start(){const z=S.g?.z||here().id,k=quiz(z)?.kind||'xmas',o=KINDS[k].filter(c=>S.by[k].includes(c));S.quiz=z;merge();S.g={z,o,p:S.players.map((p,i)=>({n:p.n.trim()||'Player '+(i+1),l:p.l,w:{},s:0})),r:0,t:0,ph:'intro',cat:o[0]};S.el=0;undo=[];scrollTo(0,0)},
+  addp(){if(S.players.length<8)S.players.push({n:'Player '+(S.players.length+1),l:'g'})},
+  delp(b){if(S.players.length>1)S.players.splice(+b.dataset.i,1)},
+  begin(){snap();begin()},
+  opt(b){const g=G();if(g.done)return;snap();g.pick=+b.dataset.i;g.done=true;g.ph='a';const ok=g.opt[g.pick]===g.q.a;award(ok);if(S.fx)M.sting(ok)},
+  seen(){snap();G().ph='q'},
+  show(){snap();G().ph='a'},
+  yes(){snap();award(true);if(S.fx)M.sting(true);next()},
+  no(){snap();award(false);next()},
+  next(){snap();next()},
+  card(){snap();G().ph='card'},
+  acting(){snap();S.left=secs(G().cat);G().ph='acting'},
+  choose(b){snap();draw(b.dataset.c)},
+  swap(){snap();G().done=false;draw(G().cat)},
+  undo(){if(undo.length)S.g=JSON.parse(undo.pop())},
+  tieshow(){snap();G().shown=true},
+  tiewin(b){snap();const g=G();g.win=[+b.dataset.i];g.ph='end'},
+  tieall(){snap();const g=G();g.win=g.top;g.ph='end'},
+  early(){snap();finish()},
+  home(){S.g=null;undo=[];S.sure=false;scrollTo(0,0)},
+  ask(){S.sure=true},keep(){S.sure=false}
+};
+
+/* drawing */
+const pt=(r,a)=>[50+r*Math.cos(a),50+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');
+/* the playing piece: a wheel with one slice for each round */
+function wheel(os,won,o={}){
+  let s=`<circle cx="50" cy="50" r="48" fill="${o.rim||'var(--ink)'}"/><circle cx="50" cy="50" r="43.5" fill="${o.bed||'var(--bg)'}"/>`;
+  os.forEach((c,k)=>{
+    const w=2*Math.PI/os.length,a=-Math.PI/2+k*w+.045,b=a+w-.09;
+    s+=`<path d="M${pt(6,(a+b)/2)}L${pt(40,a)}A40 40 0 ${b-a>Math.PI?1:0} 1 ${pt(40,b)}Z" ${won[c]?`fill="${CATS[c].c}"`:'fill="currentColor" fill-opacity=".13"'}${o.pop===c?' class="pop"':''}/>`;
+  });
+  if(o.star){let d='';for(let k=0;k<10;k++)d+=(k?'L':'M')+pt(k%2?9:21,-Math.PI/2+k*Math.PI/5);s+=`<path d="${d}Z" fill="#fff" stroke="#15171c" stroke-width="3" stroke-linejoin="round"${o.pop==='star'?' class="pop"':''}/>`}
+  return `<svg viewBox="0 0 100 100" ${o.label?`role="img" aria-label="${o.label}"`:'aria-hidden="true"'}>${s}</svg>`;
+}
+const all=os=>Object.fromEntries(os.map(c=>[c,1]));
+function row(){
+  const g=G(),on=!['intro','end','tie','joke'].includes(g.ph)?g.t:-1,m=g.o.length;
+  return g.p.map((p,i)=>{const n=Object.keys(p.w).length;return `<div class="b${i===on||g.ph==='end'&&g.win.includes(i)?' now':''}">${wheel(g.o,p.w,{pop:g.last&&g.last[0]===i?g.last[1]:'',star:p.s,label:`${n} of ${m} slices${p.s?' and the star':''}`})}<span>${esc(p.n)}<small>${n} of ${m}${p.s?' and the star':''}</small></span></div>`}).join('');
+}
+const mins=()=>Math.round(S.players.length*(rounds().length+1)*45/60);
+const names=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const B=(d,t,c='go',x='')=>`<button class="${c}" data-do="${d}" ${x}>${t}</button>`;
+const ask=s=>{const m=/^([^\p{Extended_Pictographic}\p{Regional_Indicator}\d]*)(.+)$/u.exec(s);return G().cat==='emo'&&m?`${m[1].trim()?`<p class="lead">${esc(m[1])}</p>`:''}<h2 class="emo">${esc(m[2])}</h2>`:`<h2>${esc(s)}</h2>`};
+function cracker(open){
+  const half=f=>`<g class="${f?'hr':'hl'}"><g${f?' transform="translate(400 0) scale(-1 1)"':''}><path d="M6 22L66 48V92L6 118L22 100L6 86L22 70L6 54L22 40Z" fill="#c8202f"/><path d="M6 22L66 48V70H22L6 54L22 40Z" fill="#de3a45"/><path d="M62 44h16v52H62z" fill="#f3c64b"/><path d="M78 38H200L186 54L200 70L186 86L200 102H78Z" fill="#0f6b45"/><path d="M78 38H200L186 54L198 68H78Z" fill="#178a58"/>${[104,140,172].map((x,i)=>`<path d="M${x} ${58+i%2*24}l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f3c64b"/>`).join('')}<path d="M78 38h8v64h-8z" fill="#0a4f33"/></g></g>`;
+  return `<svg class="crk${open?' open':''}" viewBox="-30 -10 460 160" aria-hidden="true">${half(0)}${half(1)}${open?`<g class="bang"><path d="M200 22l10 26 26-14-12 27 28 9-28 9 12 27-26-14-10 26-10-26-26 14 12-27-28-9 28-9-12-27 26 14z" fill="#f3c64b"/><circle cx="200" cy="70" r="13" fill="#fff"/></g>${[[150,8,'#f59ab5'],[246,4,'#8fd3ee'],[132,128,'#f3c64b'],[262,132,'#f59ab5'],[200,-4,'#fff'],[214,142,'#8fd3ee']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5" fill="${f}"/>`).join('')}`:'<path d="M176 36h48v68h-48z" fill="#f3c64b"/><path d="M176 36h48v10h-48zM176 94h48v10h-48z" fill="#d6a51b"/>'}</svg>`;
+}
+function stage(){
+  const g=G();
+  const c=CATS[g.cat],n=esc(cur().n),q=g.q||{},bar=S.timer?'<p class="lead" id="up" hidden>Time’s up. Final answer!</p>':'';
+  const what=g.star?`${n}, this one is for the star`:`${n} plays for the ${c?.n} slice`;
+  switch(g.ph){
+    case 'intro':return g.r<g.o.length?`<h1>${c.n}</h1><p class="lead">${c.how}</p>${B('begin',n+' goes first')}`
+      :`<h1>Last chance</h1><p class="lead">Everyone gets one more go. Pick a slice you’re missing. If your wheel is already full, you play for the star.</p>${B('begin',n+' goes first')}`;
+    case 'pick':return `<h2>${n}, which slice do you want?</h2><div class="acts pick">${g.o.filter(k=>!cur().w[k]).map(k=>B('choose',CATS[k].n,'',`data-c="${k}" style="--c:${CATS[k].c};--k:${CATS[k].k}"`)).join('')}</div>`;
+    case 'none':return `<h2>No questions left for this one</h2><p class="lead">Add some on the Questions page, or move on.</p>${B('next','Next player')}`;
+    case 'look':return `<p class="lead">${what}</p><h2>Memorise this!</h2>${pic(q.m,true)}<p class="lead">${S.timer?`It disappears in <b id="lk">${g.look}</b> seconds.`:'Take a good look, then hide it.'}</p>${B('seen','Hide it and ask me')}`;
+    case 'q':return `<p class="lead">${what}</p>${ask(q.q)}${q.m&&q.m.w!=='memory'?media(q.m):''}${bar}${g.opt.length?`<div class="opts">${g.opt.map((o,i)=>B('opt',`<i>${'ABCDEF'[i]}</i>${esc(o)}`,'',`data-i="${i}"`)).join('')}</div>`:B('show','Show the answer')}`;
+    case 'a':{
+      if(!g.opt.length)return `<p class="lead">${esc(q.q)}</p>${media(q.m,true)}<h2 class="ans">${esc(q.a)}</h2><p class="lead">Did ${n} get it?</p><div class="acts">${B('yes','Yes, take the '+(g.star?'star':'slice'))}${B('no','Not this time','no')}</div>`;
+      const ok=g.opt[g.pick]===q.a;
+      return `<p class="lead">${esc(q.q)}</p>${media(q.m,true)}<h2 class="ans">${ok?'Correct!':'Not quite. It’s '+esc(q.a)}</h2><div class="opts">${g.opt.map((o,i)=>`<button disabled class="${o===q.a?'good':i===g.pick?'bad':'dim'}"><i>${'ABCDEF'[i]}</i>${esc(o)}</button>`).join('')}</div>${B('next','Next')}`}
+    case 'joke':{const j=g.jk,w=esc(g.p[(g.r-1)%g.p.length].n);
+      return j.st?`${cracker(true)}<div class="slip" role="status"><p>${esc(j.q)}</p>${j.st>1?`<p class="pun">${esc(j.a)}</p>`:''}</div>${j.st>1?B('joked',g.r>=g.o.length?'On to the last chance':'On to the next round'):B('punch','Show the answer')}`
+        :`<h2>${w}, pull the cracker!</h2><button class="cracker" data-do="pull" aria-label="Pull the cracker">${cracker(false)}</button><p class="lead">Press the cracker to get your joke.</p>`}
+    case 'peek':return `<h2>Everyone else, look away!</h2><p class="lead">${n} has a secret card. A helper can whisper it if the reading is tricky.</p>${B('card','Show '+n+' the card')}`;
+    case 'card':return `<p class="lead">Only ${n} should see this</p><h2 class="ans">${esc(q.q)}</h2>${B('acting','Hide it and start')}`;
+    case 'acting':return `<h2>${n} ${(SECRET[g.cat]||ACT)[0]}</h2>${bar}<p class="lead">${(SECRET[g.cat]||ACT)[1]}</p><div class="acts">${B('yes','Someone guessed it')}${B('no','Nobody got it','no')}</div>`;
+    case 'tie':return `<p class="lead">Tie-break: ${esc(names(g.top.map(i=>g.p[i].n)))}</p><h2>${esc(q.q)}</h2>${g.shown?`<p class="big ans">${esc(q.a)}</p><p class="lead">Who was closest?</p><div class="acts">${g.top.map(i=>B('tiewin',esc(g.p[i].n),'go',`data-i="${i}"`)).join('')}${B('tieall','Share the win','no')}</div>`:`<p class="lead">Each say a number out loud. The closest wins.</p>${B('tieshow','Show the answer')}`}`;
+    case 'end':{const w=g.win.map(i=>g.p[i].n);return `<h1>${esc(names(w))} ${w.length>1?'win':'wins'}!</h1><ol class="rank">${g.p.map((p,i)=>[score(p),i]).sort((a,b)=>b[0]-a[0]).map(([s,i])=>`<li><span>${esc(g.p[i].n)}</span><span>${s} of ${g.o.length+1}</span></li>`).join('')}</ol><div class="acts">${B('start','Play again with new questions')}${B('home','Change players','no')}${B('view','All quizzes','no','data-v="quizzes"')}</div>`}
+  }
+  return '';
+}
+const sel=(id,o,v,x='')=>`<select id="${id}" ${x}>${o.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}</select>`;
+const clock=()=>`${S.el/60|0}:${String(S.el%60).padStart(2,'0')}`;
+/* the list of players, shared by the quizzes and the party games; extra(i) can add a button to each row */
+const roster=extra=>`<div class="pl${extra?' tm':''}">${S.players.map((p,i)=>`<div><input id="n${i}" data-n="${i}" value="${esc(p.n)}" maxlength="18" aria-label="Name of player ${i+1}">${sel('l'+i,[['k',lv().k],['t',lv().t],['g',lv().g]],p.l,`data-l="${i}" aria-label="Level of player ${i+1}"`)}${extra?extra(i):''}<button data-do="delp" data-i="${i}" aria-label="Remove ${esc(p.n)}"${S.players.length<2?' disabled':''}>Remove</button></div>`).join('')}</div>${B('addp','Add player','',S.players.length>7?'disabled':'')}`;
+function ground(){
+  const g=G(),ro=rounds(),tm=`<label class="ck"><input type="checkbox" id="timer"${S.timer?' checked':''}>${secs()}-second timer</label><label class="ck"><input type="checkbox" id="fx"${S.fx?' checked':''}>Sound effects</label><label class="ck"><input type="checkbox" id="music"${S.music?' checked':''}>Background music</label>`;
+  if(g){
+    const u=B('undo','Undo','',undo.length?'':'disabled');
+    if(g.ph==='end')return u;
+    if(S.sure)return `<span>Stop this game and lose the scores?</span>${B('home','Stop the game','main')}${B('keep','Keep playing','')}`;
+    return `${u}${['q','card','look'].includes(g.ph)?B('swap','Swap question',''):''}${g.r>=g.o.length-2&&g.ph==='intro'?B('early','Finish now',''):''}${B('ask','Stop game','')}${tm}<span class="note"><span id="clock">${clock()}</span> played</span>`;
+  }
+  const z=here(),ks=KINDS[z.kind];
+  return `<section class="hero"${z.field?` style="--field:${z.field}"`:''}><div><h1>${esc(z.title)}</h1><p>Answer correctly to win that round’s slice of your wheel. After the last round, everyone gets one more chance at a missing slice. The fullest wheel wins.${z.blurb?' '+z.blurb:''}${z.kind==='kids'?' Made for ages 7 to 14. Grown-ups who join in get the harder questions.':''}</p><div class="bar">${B('start','Start the quiz')}<span id="est"></span></div></div>${wheel(ks,all(ro),{rim:'#fff',bed:"var(--field)"})}</section>
+  <div class="setup"><section><h2 class="sub">Players</h2>${roster()}</section>
+  <section><h2 class="sub">Rounds</h2><div class="grid" style="gap:0 14px">${ks.map(c=>`<label class="ck" style="display:flex"><input type="checkbox" id="r-${c}" data-r="${c}"${ro.includes(c)?' checked':''}${ro.includes(c)&&ro.length<4?' disabled':''}><i class="dot" style="--c:${CATS[c].c}"></i>${CATS[c].n}</label>`).join('')}</div><h2 class="sub" style="margin-top:20px">Options</h2><div class="bar">${tm}</div></section></div>`;
+}
+
+/* library */
+const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+function library(){
+  const zs=quizzes(),f=zs[0],g=G(),on=g&&g.ph!=='end'?quiz(g.z):null,h=on||f,k=KINDS[h.kind];
+  return `<section class="hero"${h.field?` style="--field:${h.field}"`:''}><div><p>${on?'Game in progress':'Latest quiz'}</p><h1>${esc(h.title)}</h1><p>${k.length} rounds to choose from, with questions matched to each player’s age.</p><div class="bar">${on?B('view','Continue the game','go','data-v="play"'):B('open','Play this quiz','go',`data-z="${esc(h.id)}"`)}</div></div>${wheel(k,all(k),{rim:'#fff',bed:"var(--field)"})}</section>
+  <div class="top"><h2>All quizzes</h2>${S.making?'':B('make','New quiz','main')}</div><div id="mk"></div><ul class="lib">${zs.map(z=>{const n=bank(z.id).filter(q=>!q.hidden&&q.c!=='tie').length;return `<li>${wheel(KINDS[z.kind],all(KINDS[z.kind]))}<div><b>${esc(z.title)}</b><span class="note">${n?n+' questions':z.mine?'No questions yet':'Loading…'}${z.ages?', '+z.ages:z.kind==='kids'?', ages 7 to 14':''}${z.date?', added '+nice(z.date):''}</span></div><div class="bar">${B('open','Play','main',`data-z="${esc(z.id)}"${n?'':' disabled'}`)}${B('qs','Questions','',`data-z="${esc(z.id)}"`)}${z.mine?B('rmz','Remove','',`data-z="${esc(z.id)}"`):''}</div></li>`}).join('')}</ul>`;
+}
+function maker(msg,part){
+  const e=$('#mk'),d=S.making;if(!e)return;if(!d){e.innerHTML='';return}
+  const busy=!!making,can=dbState==='ok';
+  e.innerHTML=`<form class="panel" id="zf"><div class="grid"><label>For${sel('zk',[['gk','The whole family'],['kids','Kids, ages 7 to 14']],d.kind||'gk',busy?'disabled':'')}</label><label>Name<input id="zt" maxlength="80" value="${esc(d.title)}"${busy?' disabled':''}></label><label>Theme (optional)<input id="zh" maxlength="120" placeholder="For example: space, the 1990s, Wales" value="${esc(d.theme)}"${busy?' disabled':''}></label></div>
+  ${sample?'<p class="note">Claude writes 66 questions, 11 for each of the six rounds, matched to different ages. It uses your own Claude allowance and usually takes a minute or two. Check the answers before you play.</p>':'<p class="note">Start with an empty quiz and type in your own questions.</p>'}
+  ${busy?`<div class="meter"><i style="width:${Math.round((part||0)*100)}%"></i></div>`:''}<p id="zmsg" role="status"${msg||!can?'':' hidden'}>${esc(msg||(can?'':'New quizzes can’t be saved from here yet. Sign in to Claude, or wait a moment.'))}</p>
+  <div class="bar">${busy?'':`${sample?`<button class="main" type="submit"${can?'':' disabled'}>Write it with Claude</button>`:''}${B('blank','Start an empty quiz',sample?'':'main',`type="button"${can?'':' disabled'}`)}`}${B('unmake',busy?'Stop':'Cancel','','type="button"')}</div></form>`;
+}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function addQuiz(qs,title,kind){
+  const id='z'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={title:title.trim()||'Untitled quiz',date:today(),t:Date.now(),kind:kind==='kids'?'kids':'gk',qs};
+  await db.doc('quizzes/'+id).set(d);added.set(id,d);
+  S.making=null;S.quiz=id;S.draft=null;S.f={c:'',l:'',s:'',w:'live'};merge();go('questions');
+}
+function prompt(cats,theme,old,kids){
+  return `Write trivia questions for a family quiz night, in the style of a classic general knowledge board game. Use British English.
+Categories (use these codes): ${cats.map(c=>`"${c}" = ${CATS[c].n}`).join(', ')}.
+For EACH category write exactly 11 questions: ${kids?'5 at level "k" (a bright 7- or 8-year-old: not babyish, but answerable) and 6 at level "t" (9 to 14 years old). Everyone playing is a child, so make it fun as well as interesting':'3 at level "k" (a bright 7-year-old: not babyish, but answerable), 4 at level "t" (11 to 12 years old), 4 at level "g" (adults, a proper pub quiz standard)'}.
+${theme?`Theme for every question, as far as the category allows: ${JSON.stringify(theme)}.\n`:''}Rules:
+- Every answer must be a well-established fact with one clear correct answer. If you are not certain, choose a different question. Check each one before you write it.
+- Nothing that changes over time (current records, office holders, latest films).
+- Questions under 140 characters, answers under 60. Don't give the answer away in the question.
+- "x" holds wrong choices: exactly 3 plausible, clearly wrong ones for "k" and "t", and an empty list for "g".
+- Suitable for children. Mix the topics within each category.
+${old.length?`Do not repeat or reword any of these earlier questions:\n${old.map(q=>'- '+q).join('\n')}\n`:''}Reply with only a JSON array, one object per question, like:
+[{"c":"${cats[0]}","l":"k","q":"Question?","a":"Answer","x":["Wrong","Wrong","Wrong"]}]`;
+}
+function usable(rows,cats){
+  const seen=new Set();
+  return (Array.isArray(rows)?rows:[]).filter(r=>r&&cats.includes(r.c)&&['k','t','g'].includes(r.l)&&typeof r.q==='string'&&r.q.trim()&&r.a!=null&&String(r.a).trim()).map(r=>{const a=String(r.a).trim().slice(0,200);return{c:r.c,l:r.l,q:r.q.trim().slice(0,300),a,x:r.l==='g'?[]:[...new Set((Array.isArray(r.x)?r.x:[]).map(s=>String(s).trim().slice(0,100)))].filter(s=>s&&s.toLowerCase()!==a.toLowerCase()).slice(0,3)}}).filter(r=>!seen.has(r.q)&&seen.add(r.q));
+}
+async function writeQuiz(){
+  const d=S.making;if(!d||making||!sample||!db)return;
+  const ctl=making=new AbortController(),kd=KINDS[d.kind]?d.kind:'gk',half=[KINDS[kd].slice(0,3),KINDS[kd].slice(3)],n=[0,0],old=quizzes().filter(z=>z.kind===kd).slice(0,8).flatMap(z=>bank(z.id).map(q=>q.q)).slice(0,500);
+  const say=()=>{const t=Math.min(66,n[0]+n[1]);maker(t?`${t} of 66 questions written…`:'Claude is thinking up questions…',t/66)};
+  say();
+  try{
+    const r=await Promise.all(half.map((cats,i)=>sample.json(prompt(cats,d.theme.trim(),old,kd==='kids'),{modelTier:'complex',cache:false,signal:ctl.signal,onText:({text})=>{const k=(text.match(/"q"\s*:/g)||[]).length;if(k!==n[i]&&making===ctl){n[i]=k;say()}}}).then(v=>usable(v,cats))));
+    if(ctl.signal.aborted)return;
+    const qs=r.flat();if(qs.length<40)throw{code:'short'};
+    making=null;await addQuiz(qs,d.title,d.kind);render();toast(`${qs.length} questions written. Check the answers before you play.`);
+  }catch(e){
+    ctl.abort();if(making===ctl)making=null;if(!S.making)return;
+    if(e?.code==='not_granted'||e?.code==='sampling_disabled'){sample=null;maker('Claude isn’t available for this page, so you can start an empty quiz instead.')}
+    else maker(e?.code==='rate_limited'?'You’ve reached a Claude usage limit. Try again later.':e?.code==='session_expired'?'Sign in to Claude again, then retry.':'That didn’t work this time. Nothing was saved. Please try again.');
+  }
+}
+
+/* question editor */
+const blank=()=>({id:'',c:KINDS[here().kind][0],l:'k',q:'',a:'',x:'',m:null});
+const byName=o=>Object.entries(o).map(([k,v])=>[k,v.n]);
+function mform(){
+  const d=S.draft,e=$('#media');if(!e)return;
+  if(PICS.includes(d.c)){
+    if(!d.m||d.m.t)d.m=clean({a:'robin',w:'zoom'});
+    const m=d.m;
+    e.innerHTML=`<div class="grid"><label>Picture${sel('dart',[...(m.img?[['','Your photo']]:[]),...byName(M.ART),['shelf','Nine things: stocking to pudding'],['attic','Nine things: nutcracker to mince pie'],['party','Six things'],['birds','Counting: robins'],['gifts','Counting: presents']],m.a||'')}</label><label>How it’s shown${sel('dway',Object.entries(PW).filter(([k])=>!(m.img&&k==='shadow')),m.w)}</label></div>${assets?'<label>Or use your own photo<input id="dfile" type="file" accept="image/*"></label>':''}<p class="note" id="fnote" role="status" hidden></p>${pic(m,true)}`;
+  }else if(d.c==='tune'){
+    if(!d.m||!d.m.t)d.m={t:'jingle',w:'normal'};
+    e.innerHTML=`<div class="grid"><label>Tune${sel('dtune',byName(M.TUNES),d.m.t)}</label><label>How it’s played${sel('dway',Object.entries(M.WAYS),d.m.w)}</label></div><div class="bar">${B('play','<span>Try the sound</span>','',`type="button" data-t="${d.m.t}" data-w="${d.m.w}" data-label="Try the sound"`)}</div>`;
+  }else{d.m=null;e.innerHTML=''}
+}
+/* photos are shrunk, then kept with the quiz's uploads */
+async function photo(f){
+  const d=S.draft,n=$('#fnote'),b=$('#qf [type=submit]');if(!f||!d)return;
+  n.hidden=false;n.textContent='Uploading your photo…';b.disabled=true;
+  try{
+    const im=await createImageBitmap(f),k=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+    const up=await assets.upload(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85))),m=clean({img:up.id,w:d.m?.w==='shadow'?'plain':d.m?.w});
+    if(!m)throw 0;
+    if(S.draft===d&&PICS.includes(d.c)){d.m=m;mform();save()}
+  }catch(e){if($('#fnote')){$('#fnote').hidden=false;$('#fnote').textContent='That photo didn’t upload. Try a JPEG or PNG.'}}
+  const s=$('#qf [type=submit]');if(s)s.disabled=false;
+}
+function editor(){
+  const f=S.f,cs=[...KINDS[here().kind],'tie'];
+  $('#app').innerHTML=`<div class="top" style="margin-top:0"><h1 style="font-size:clamp(28px,4vw,40px)">Questions</h1><div class="bar"><label style="display:flex;gap:10px;align-items:center">Quiz${sel('zq',quizzes().map(z=>[esc(z.id),esc(z.title)]),here().id)}</label>${B('open','Play this quiz','main',`data-z="${esc(here().id)}"`)}</div></div><p class="note" id="dbn"></p><div id="fm"></div><div class="grid">
+  <label>Search${`<input id="fs" type="search" value="${esc(f.s)}">`}</label>
+  <label>Round${sel('fc',[['','All rounds'],...cs.map(k=>[k,ALLC[k].n])],f.c)}</label>
+  <label>Level${sel('fl',[['','All levels'],...Object.entries(lv())],f.l)}</label>
+  <label>Show${sel('fw',[['live','In the quiz'],['mine','Added or changed'],['gone','Removed']],f.w)}</label></div><p id="cnt" class="note" style="margin-top:14px"></p><ul id="list"></ul>`;
+  form();list();dbnote();
+}
+function dbnote(){const e=$('#dbn');if(e)e.textContent=dbState==='ok'?'':dbState==='wait'?'Connecting to your saved questions…':'You can play, but changes can’t be saved from here. Sign in to Claude, or ask the owner to make you an editor.'}
+function form(){
+  const d=S.draft,e=$('#fm');if(!e)return;
+  e.innerHTML=!d?`<div class="bar" style="margin:8px 0 18px">${B('new','Add a question','main')}</div>`:`<form id="qf" class="panel"><h2>${d.id?'Change question':'New question'}</h2><div class="grid"><label>Round${sel('dc',[...KINDS[here().kind],'tie'].map(k=>[k,ALLC[k].n]),d.c)}</label><label>Level${sel('dl',Object.entries(lv()),d.l)}</label></div><div id="media"></div>
+  <label>Question<textarea id="dq" rows="2" maxlength="300">${esc(d.q)}</textarea></label><label>${KINDS[here().kind].some(c=>SECRET[c])?'Answer (leave empty for acting and humming cards)':'Answer'}<input id="da" maxlength="200" value="${esc(d.a)}"></label><label>Wrong choices, one per line. Leave empty for no multiple choice.<textarea id="dx" rows="3" maxlength="400">${esc(d.x)}</textarea></label><p class="note" id="err" role="alert" hidden></p><div class="bar"><button class="main" type="submit">Save question</button>${B('cancel','Cancel','','type="button"')}</div></form>`;
+  if(d)mform();
+}
+function list(){
+  const e=$('#list');if(!e)return;const f=S.f,s=f.s.trim().toLowerCase();
+  const r=Q.filter(q=>(f.w==='gone'?q.hidden:!q.hidden&&(f.w!=='mine'||q.src!=='pack'))&&(!f.c||q.c===f.c)&&(!f.l||q.l===f.l)&&(!s||(q.q+' '+q.a).toLowerCase().includes(s)));
+  $('#cnt').textContent=r.length===1?'1 question':r.length+' questions';
+  e.innerHTML=r.map(q=>`<li><i class="dot" style="--c:${ALLC[q.c].c}"></i><p><b>${esc(q.q)}</b>${q.a?esc(q.a)+'<br>':''}<small>${ALLC[q.c].n}, ${lv()[q.l].toLowerCase()}${q.src==='pack'?'':', '+q.src}</small></p><div class="bar">${q.hidden?B('back','Put back','',`data-id="${esc(q.id)}"`):B('edit','Edit','',`data-id="${esc(q.id)}"`)+B('rm','Remove','',`data-id="${esc(q.id)}"`)}</div></li>`).join('');
+}
+function toast(t,fn){
+  const e=$('#toast');clearTimeout(toastT);e.textContent=t;
+  if(fn){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{e.hidden=true;fn()};e.append(b)}
+  e.hidden=false;toastT=setTimeout(()=>e.hidden=true,6000);
+}
+async function write(id,data){
+  if(!db)throw Error('nodb');
+  const r=db.doc('questions/'+id);
+  if(data)await r.set(data);else await r.delete();
+  if(data)docs.set(id,data);else docs.delete(id);
+  merge();list();
+}
+const fail=()=>toast('That didn’t save. You may need to be signed in as an editor, or try again.');
+const ED={
+  async blank(b){b.disabled=true;try{await addQuiz([],S.making.title,S.making.kind);render();toast('Empty quiz added. Add your first question.')}catch(e){b.disabled=false;fail()}},
+  async rmz(b){const id=b.dataset.z,old=added.get(id);if(!old)return;b.disabled=true;
+    try{await db.doc('quizzes/'+id).delete();added.delete(id);if(S.g?.z===id){S.g=null;undo=[]}if(S.quiz===id)S.quiz='xmas';merge();render();toast('Quiz removed.',()=>db.doc('quizzes/'+id).set(old).then(()=>{added.set(id,old);render()}).catch(fail))}catch(e){b.disabled=false;fail()}},
+  new(){S.draft=blank();if(S.f.c)S.draft.c=S.f.c;if(S.f.l)S.draft.l=S.f.l;form();$('#dq').focus()},
+  cancel(){S.draft=null;form()},
+  edit(b){const q=Q.find(q=>q.id===b.dataset.id);if(!q)return;S.draft={id:q.id,c:q.c,l:q.l,q:q.q,a:q.a,x:q.x.join('\n'),m:q.m?{...q.m}:null};form();$('#fm').scrollIntoView({block:'center'});$('#dq').focus({preventScroll:true})},
+  async rm(b){const id=b.dataset.id,old=docs.get(id),inPack=Q.some(q=>q.id===id&&q.src!=='added');b.disabled=true;
+    try{await write(id,inPack?{hidden:true,z:here().id,t:Date.now()}:null);toast('Question removed.',()=>write(id,old||null).catch(fail))}catch(e){b.disabled=false;fail()}},
+  async back(b){b.disabled=true;try{await write(b.dataset.id,null);toast('Question is back in the quiz.')}catch(e){b.disabled=false;fail()}}
+};
+async function submit(){
+  const d=S.draft,err=$('#err'),q=d.q.trim(),a=d.a.trim(),x=[...new Set(d.x.split('\n').map(s=>s.trim()).filter(s=>s&&s!==a))].slice(0,5);
+  const bad=!q?'Write the question first.':!a&&!SECRET[d.c]?'Add the answer too.':'';
+  err.textContent=bad;err.hidden=!bad;if(bad)return;
+  const btn=$('#qf [type=submit]');btn.disabled=true;btn.textContent='Saving…';
+  const id=d.id||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await write(id,{z:here().id,c:d.c,l:d.l,q,a,x:SECRET[d.c]||d.c==='tie'?[]:x,...(d.m?{m:d.m}:{}),t:Date.now()});S.draft=null;form();toast('Question saved.')}
+  catch(e){btn.disabled=false;btn.textContent='Save question';err.textContent='That didn’t save. You may need to be signed in as an editor, or try again.';err.hidden=false}
+  save();
+}
+
+/* render and events */
+/* background music plays during a quiz, and falls silent while someone hums or a tune is being guessed */
+function tunes(){const g=S.view==='play'?G():null;M.music(!!(S.music&&g),!!g&&['hum','tune'].includes(g.cat)&&!['intro','joke','end','pick'].includes(g.ph))}
+function render(){
+  tunes();
+  const v=S.view,g=G(),app=$('#app');
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='play'?'quizzes':window.GAMES.views.includes(v)?'games':v)));
+  if(!window.GAMES.views.includes(v))window.GAMES.hide();else{window.GAMES.show(app,v,{esc,players:()=>S.players,roster,level:l=>lv()[l],sting:ok=>{if(S.fx)M.sting(ok)},go:v=>{go(v);render()}});save();return}
+  if(v==='questions')editor();
+  else if(v==='quizzes'){app.innerHTML=library();maker()}
+  else if(!g){app.innerHTML=ground();est()}
+  else{
+    const last=g.r>=g.o.length,c=g.ph==='joke'?{c:'#12372a',k:'#fff'}:g.ph==='end'||g.ph==='pick'||g.ph==='intro'&&last?{c:'#15171c',k:'#fff'}:g.ph==='tie'?TIE:CATS[g.cat]||TIE,timed=S.timer&&(g.ph==='q'||g.ph==='acting');
+    app.innerHTML=`<div class="game"><div id="row">${row()}</div><section id="card" style="--c:${c.c};--k:${c.k}"><div class="bar"><span>${g.ph==='end'?esc(quiz(g.z)?.title||'Quiz'):g.ph==='tie'?'Tie-break':g.ph==='joke'?'Cracker time':(last?'Last chance':CATS[g.o[g.r]].n)+`, round ${g.r+1} of ${g.o.length+1}`}</span>${timed?'<span id="secs"></span>':''}</div>${timed?'<div id="time" role="presentation"><i></i></div>':''}<div id="stage">${stage()}</div></section><div class="bar tools">${ground()}</div></div>`;
+    paint();
+  }
+  save();
+}
+const est=()=>{const e=$('#est');if(e)e.textContent=`${S.players.length*(rounds().length+1)} questions, about ${mins()} minutes`};
+function paint(){const g=G(),m=g?.ph==='q'&&g.q?.m,z=m&&m.w==='zoom'&&$('.pic svg,.pic img');if(z)z.style.transform=`scale(${zoomAt(m).toFixed(3)})`;const lk=$('#lk');if(lk)lk.textContent=g.look;const i=$('#time i');if(i){i.style.transform=`scaleX(${S.left/secs(g.cat)})`;$('#up').hidden=S.left>0;$('#secs').textContent=S.left+' seconds'}const c=$('#clock');if(c)c.textContent=clock()}
+async function tune(b){
+  const g=G(),lab=b.querySelector('span'),off=()=>{b.classList.remove('on');lab.textContent=b.dataset.label==='Play the tune'?'Play it again':b.dataset.label};
+  if(g&&S.view==='play'&&g.ph==='q')g.heard=true;
+  try{lab.textContent='Playing…';b.classList.add('on');await M.play(b.dataset.t,b.dataset.w,off)}
+  catch(e){off();lab.textContent='Tap again for sound';toast('No sound yet. Tap the button again, and check the volume and silent switch.')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b||b.disabled)return;const k=b.dataset.do;
+  if(k==='play'){tune(b);return}
+  M.stop();
+  if(ED[k]){ED[k](b);save();return}
+  if(!b.isConnected)return;
+  if(k!=='opt'&&k!=='yes'&&k!=='no'&&k!=='next'&&G())G().last=null;
+  DO[k](b);render();
+  const h=$('#stage h1,#stage h2');if(h&&S.view==='play'&&G()){h.tabIndex=-1;h.focus({preventScroll:true})}
+});
+document.addEventListener('submit',e=>{e.preventDefault();e.target.id==='zf'?writeQuiz():submit()});
+/* keyboard: A to F or 1 to 6 picks an answer, Enter presses the main button */
+document.addEventListener('keydown',e=>{
+  if(S.view!=='play'||!G()||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;
+  const i='abcdef'.indexOf(e.key.toLowerCase()),j=e.key>='1'&&e.key<='6'?+e.key-1:e.key.length===1?i:-1,b=j>=0?document.querySelectorAll('#stage [data-do=opt]')[j]:e.key==='Enter'?$('#stage .go,#stage .cracker'):null;
+  if(b){e.preventDefault();b.click()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,v=t.value,m={dc:'c',dl:'l',dq:'q',da:'a',dx:'x'}[t.id],f={fs:'s',fc:'c',fl:'l',fw:'w'}[t.id];
+  if(t.id==='dfile'){photo(t.files[0]);return}
+  if(m&&S.draft){S.draft[m]=v;if(m==='c')mform()}
+  else if(S.draft&&t.id==='dart'){if(v)S.draft.m=clean({a:v,w:S.draft.m.w});mform();$('#dart').focus()}
+  else if(S.draft&&t.id==='dtune'){S.draft.m.t=v;mform();$('#dtune').focus()}
+  else if(S.draft&&t.id==='dway'){S.draft.m.w=v;mform();$('#dway').focus()}
+  else if(t.dataset.r){const k=here().kind;S.by[k]=KINDS[k].filter(c=>c===t.dataset.r?t.checked:S.by[k].includes(c));render();$('#'+t.id).focus()}
+  else if(t.id==='fx')S.fx=t.checked;
+  else if(t.id==='music'){S.music=t.checked;tunes()}
+  else if(S.making&&t.id==='zk'){if(S.making.title===nextName(S.making.kind||'gk'))S.making.title=nextName(v);S.making.kind=v;maker();$('#zk').focus()}
+  else if(S.making&&t.id==='zt')S.making.title=v;
+  else if(S.making&&t.id==='zh')S.making.theme=v;
+  else if(t.id==='zq'){S.quiz=v;S.draft=null;S.f={c:'',l:'',s:'',w:'live'};merge();render();$('#zq').focus()}
+  else if(f){S.f[f]=v;list()}
+  else if(t.dataset.n){S.players[t.dataset.n].n=v;}
+  else if(t.dataset.l)S.players[t.dataset.l].l=v;
+  else if(t.id==='timer'){S.timer=t.checked;S.left=secs(G()?.cat);if(G())render()}
+  save();
+});
+const VIEWS=['play','quizzes','questions',...window.GAMES.views];
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==S.view){S.view=v;render()}});
+setInterval(()=>{
+  const g=G();if(!g||g.ph==='end'||S.view!=='play'||document.hidden)return;
+  S.el++;const wait=g.q?.m?.t&&!g.heard;if(S.timer&&(g.ph==='q'&&!wait||g.ph==='acting')&&S.left>0)S.left--;
+  if(g.ph==='q')g.zt=(g.zt||0)+1;
+  if(g.ph==='look'&&S.timer&&--g.look<=0){snap();g.ph='q';render()}
+  paint();if(S.el%5===0)save();
+},1000);
+
+/* boot */
+function boot(d){
+  let s=d&&d.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(s&&Array.isArray(s.players)){
+    const n=start0(),old=!s.by;S={...n,...s};
+    if(old){S.by=n.by;if(Array.isArray(s.rounds))S.by.xmas=s.rounds;S.quiz='xmas';S.view=S.g?'play':'quizzes';S.draft=null}
+    for(const k in KINDS){S.by[k]=KINDS[k].filter(c=>Array.isArray(S.by[k])&&S.by[k].includes(c));if(S.by[k].length<3)S.by[k]=n.by[k]}
+    if(S.g){if(!S.g.o)S.g.o=['mov','song','food','world','santa','act'];S.g.z=S.g.z||'xmas'}
+  }
+  const v=location.hash.slice(1);if(VIEWS.includes(v))S.view=v;
+  merge();render();
+  for(const b of BUILT)Promise.resolve().then(()=>JSON.parse(document.getElementById('qs').textContent)[b.file]).then(p=>{packs[b.id]=p;arrived()}).catch(()=>toast('Some questions didn’t load. Refresh the page to try again.'));
+  connect();
+}
+/* new data: refresh what is on screen without disturbing a game or a form being filled in */
+function arrived(){
+  merge();
+  if(S.view==='questions'){const z=$('#zq');if(z&&document.activeElement!==z)z.innerHTML=quizzes().map(q=>`<option value="${esc(q.id)}"${q.id===here().id?' selected':''}>${esc(q.title)}</option>`).join('');list()}
+  else if(S.view==='quizzes'&&!making&&!/^z[thk]$/.test(document.activeElement?.id))render();
+}
+async function connect(){
+  try{
+    db=window.claude?.use?await window.claude.use('db'):null;
+    if(!db){dbState='off';dbnote();return}
+    const slow=setTimeout(()=>{if(dbState==='wait'){dbState='off';dbnote()}},10000);
+    db.collection('questions').onSnapshot(s=>{clearTimeout(slow);dbState='ok';docs=new Map(s.docs.map(x=>[x.id,x.data()]));arrived();dbnote()},()=>{clearTimeout(slow);dbState='off';dbnote()});
+    db.collection('quizzes').onSnapshot(s=>{added=new Map(s.docs.map(x=>[x.id,x.data()]));arrived()},()=>{});
+  }catch(e){db=null;dbState='off';dbnote()}
+  try{sample=await window.claude?.use?.('sample')||null;if(sample&&S.view==='quizzes'&&!making)maker()}catch(e){}
+  try{assets=await window.claude?.use?.('assets')||null;if(assets&&S.draft)mform()}catch(e){}
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
